@@ -1,0 +1,74 @@
+{
+ "dato": "2026-12-15",
+ "oppsummering": {
+  "nyhet": 0,
+  "konkurs": 0,
+  "avvikling": 1,
+  "slettet": 0,
+  "navn": 0,
+  "adresse": 0,
+  "ansatte": 0,
+  "regnskap": 0,
+  "feil": 0,
+  "nye_kandidater": 7
+ },
+ "funn": [
+  {
+   "org": "924508841",
+   "navn": "ÅPEN BARNEHAGE NORMISJON LILLESTRØM AS",
+   "type": "avvikling",
+   "tekst": "Under avvikling"
+  }
+ ],
+ "nye_kandidater": [
+  {
+   "org": "938719713",
+   "navn": "SYVENDEDAGS ADVENTISTKIRKEN - KONGSVINGER MENIGHET",
+   "orgform": "FLI",
+   "kommune": "Kongsvinger",
+   "registrert": "2026-11-09"
+  },
+  {
+   "org": "938915385",
+   "navn": "MENIGHETSRESSURS AS",
+   "orgform": "AS",
+   "kommune": "Froland",
+   "registrert": "2026-11-24"
+  },
+  {
+   "org": "935058317",
+   "navn": "SKAUN MISJONSFORENING",
+   "orgform": "FLI",
+   "kommune": "Skaun",
+   "registrert": "2026-11-11"
+  },
+  {
+   "org": "938639183",
+   "navn": "ÅLVUNDFJORD MISJONSFORENING",
+   "orgform": "FLI",
+   "kommune": "Sunndal",
+   "registrert": "2026-11-05"
+  },
+  {
+   "org": "938850968",
+   "navn": "BIBEL OVERSIKT UNGDOMSBEDRIFT",
+   "orgform": "ANNA",
+   "kommune": "Bygland",
+   "registrert": "2026-11-11"
+  },
+  {
+   "org": "938840555",
+   "navn": "ERITREISK ORTODOKSE MEDHANIE ALEM KIRKE",
+   "orgform": "FLI",
+   "kommune": "Porsgrunn",
+   "registrert": "2026-11-26"
+  },
+  {
+   "org": "938857156",
+   "navn": "STØTTEFORENINGEN FOR UKRAINA ORTODOKSE KIRKE I SANDEFJORD.",
+   "orgform": "FLI",
+   "kommune": "Sandefjord",
+   "registrert": "2026-11-27"
+  }
+ ]
+}
