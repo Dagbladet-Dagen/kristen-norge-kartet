@@ -1,0 +1,45 @@
+name: Månedlig endringssjekk
+
+on:
+  schedule:
+    - cron: "17 5 1 * *"   # kl. 06.17 norsk tid den 1. hver måned
+  workflow_dispatch:
+    inputs:
+      oppdater:
+        description: "Skriv nye regnskapstall inn i data.json"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sjekk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kjør endringssjekk
+        run: |
+          if [ "${{ inputs.oppdater }}" = "true" ]; then
+            python3 oppdatering/endringer.py --oppdater
+          else
+            python3 oppdatering/endringer.py
+          fi
+      - name: Lagre rapport
+        run: |
+          git config user.name "endringssjekk"
+          git config user.email "actions@github.com"
+          git add rapporter site/data.json oppdatering/grunnlag.json
+          git commit -m "Endringsrapport $(date +%F)" || echo "Ingen endringer"
+          git push
+      - name: Legg rapporten som issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          F=$(ls -t rapporter/endringer-*.md | head -1)
+          gh issue create --title "Endringer i kristen-Norge $(date +%F)" --body-file "$F" --label endringsrapport || \
+          gh issue create --title "Endringer i kristen-Norge $(date +%F)" --body-file "$F"
