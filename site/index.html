@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kristen-Norge på kartet · Dagen Marked</title>
+<meta name="claude:search" content="Dagen Marked: interaktivt kart og trendoversikt over kristen-Norge, med organisasjoner som ImF, NLM, Normisjon, Pinsebevegelsen og Ungdom i Oppdrag. Kretser, regioner, baser, menigheter, foreninger, bedehus, skoler og leirsteder på et Norgeskart med ikoner, et hierarki fra nasjonalt nivå til den enkelte forening, regnskap 2023–2025 og en trådvisning av hvem som faktisk eier skolene. Lilla Dagen Marked-profil med Merriweather og Schibsted Grotesk.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Dagen Markeds produktside – nøktern avisgrafikk, funn først, tydelig om usikkerhet
+   IDEA: et oversiktskart over kristen-Norge med tegnforklaring i margen, i Dagen Markeds lilla profil
+   PICTURE: Norgeskartet med ikonmarkører (bedehus, skole, leirsted …) farget etter organisasjon, og en eiertrådvisning
+   COLOUR and TYPE: Dagen Marked lilla #6021E6/#3A12A8, lilla tint, blekk #16121F; ImF blågrønn, NLM oransje, Normisjon grønn, felles Dagen-rød; Merriweather + Schibsted Grotesk
+   LAYOUT: lilla toppband med logo, merknad, nøkkeltall, kart + margpanel, detaljer, eiertråder, økonomi, dekning */
+:root{color-scheme:light dark;--p:#6021E6;--pd:#3A12A8;--ps:#B9A3F5;--bg:light-dark(#ffffff,#110d1a);--tint:light-dark(#F7F5FF,#181326);--lilac:light-dark(#EEE7FF,#231b38);--panel:light-dark(#ffffff,#1a1526);--ink:light-dark(#16121F,#efeaf8);--mute:light-dark(#5F5A6B,#aaa3ba);--line:light-dark(#E6E1F2,#2e2740);--sea:light-dark(#E4DEF3,#1b1630);--land:light-dark(#ffffff,#262038);--border:light-dark(#b7a6e8,#4a3f6b);--imf:light-dark(#0f6f80,#4fc3d6);--nlm:light-dark(#cc520c,#ff9a55);--nor:light-dark(#1c7c3c,#6fd39a);--fel:light-dark(#16121F,#f4f0ff);--delk:light-dark(#6a1b9a,#c79bff);--fri:light-dark(#ad1457,#ff7fb0);--pin:light-dark(#a86400,#f0b84a);--uio:light-dark(#2b59c3,#7aa2ff);--oth:light-dark(#7a7390,#a49dbb);--grey:light-dark(#a7a2b4,#6b6580)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Merriweather,Georgia,serif;font-weight:900;line-height:1.12;text-wrap:balance;margin:0}
+h3{font-weight:700;line-height:1.2;margin:0}
+h2{font-size:clamp(24px,2.8vw,32px)}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.small{font-size:13px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input{font:inherit;color:inherit}
+a{color:var(--p)}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.scroll{overflow-x:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 10px;font-size:12.5px;cursor:pointer;min-height:32px}
+.chip[aria-pressed=false]{opacity:.4}
+.chip svg{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(160deg,#6021E6,#3A12A8);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand img{height:26px;width:auto;display:block}
+.brand b{font-weight:900;font-size:22px;letter-spacing:.01em}
+.brand span{margin-left:auto;font-size:14px;opacity:.85}
+.top h1{color:#fff;font-size:clamp(30px,4.4vw,50px);max-width:22ch;margin-top:clamp(22px,4vw,44px)}
+.top p{max-width:68ch;margin:14px 0 0;font-size:17px;color:#ece6ff}
+.note{background:var(--lilac);border-bottom:1px solid var(--line)}
+.note .wrap{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;padding:12px max(4vw,16px)}
+.note svg{flex:none;margin-top:2px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+@media(max-width:900px){.kgrid{grid-template-columns:1fr}}
+.kgrp h3{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kgrp.eco .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--panel,var(--bg));border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.kpi .ki{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--lilac);color:var(--p);display:grid;place-items:center}
+.kpi .ki svg{width:21px;height:21px}
+.kpi b{font-size:clamp(22px,2.4vw,28px);font-weight:900;line-height:1.1;white-space:nowrap}
+.kpi b small{font-size:.55em;font-weight:700;color:var(--mute);margin-left:3px}
+.kpi span{font-size:13.5px;color:var(--mute);line-height:1.3}
+.kpi.hero{background:linear-gradient(135deg,#6021E6,#3A12A8);border:0;color:#fff}
+.kpi.hero .ki{background:rgba(255,255,255,.16);color:#fff}.kpi.hero span,.kpi.hero b small{color:rgba(255,255,255,.82)}
+.knote{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+</style>
+<header class="top band"><div class="wrap">
+  <div class="brand"><img src="dagen-logo.svg" alt="Dagen"><b>Marked</b><span>Kristen-Norge på kartet · pilot</span></div>
+  <h1 id="h1">Kristen-Norge på kartet</h1>
+  <p>En samlet oversikt over kristne organisasjoner, menigheter, skoler, høyskoler og institusjoner i Norge, fra nasjonalt nivå til den minste lokale foreningen, med økonomi, eierskap og utvikling over tid. Oversikten bygges ut fortløpende med nye organisasjoner og nye tall.</p>
+  <p id="lede">Laster data …</p>
+</div></header>
+<div class="note" role="note"><div class="wrap"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--p)"/><path d="M11 10h2v8h-2zM11 6h2v2h-2z" fill="#fff"/></svg>
+  <div><b>Et produkt fra Dagen Marked.</b> Oversikten er satt sammen fra offentlige registre (Brønnøysund og Kartverket) og organisasjonenes egne nettsider. Den kan inneholde feil og mangler, og er ikke kvalitetssikret av organisasjonene. Ser du en feil, gi beskjed til Dagen Marked.</div></div></div>
+<style>.funn{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}.funn li{border-left:3px solid var(--p);padding:4px 0 4px 14px;font-size:15.5px}.fk{cursor:pointer;border-left-color:var(--p2,#3A12A8)!important;background:var(--tint);border-radius:0 8px 8px 0}.fk:hover{background:var(--lilac)}.fklink{display:inline-block;margin-left:4px;color:var(--p);font-weight:700;text-decoration:underline}.pdet .topt td:nth-child(2),.pdet .topt th:nth-child(2),#funnDet .topt td:last-child,#funnDet .topt th:last-child,#elevT td:nth-child(2),#elevT th:nth-child(2),#elevT td:nth-child(3),#elevT th:nth-child(3){text-align:left}#elevT td svg{margin-right:8px;vertical-align:-3px}.kgrp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 24px;margin-top:12px}.kgrp2 h4{margin:0 0 4px;font-size:15px}.kgrp2 p{margin:0;font-size:14px;color:var(--mute)}.funn b{display:block;font-family:Merriweather,Georgia,serif;font-size:17px;margin-bottom:2px}</style>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div id="kpis"></div><h2 style="margin-top:34px;font-size:22px">Utvalgte funn så langt</h2><ul class="funn" id="funn"></ul><div id="funnDet" class="pdet" hidden></div></div></section>
+
+<style>
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 400px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);margin-top:clamp(24px,4vw,40px)}
+.mapbox{position:relative;background:var(--sea);min-height:640px;height:80vh;max-height:920px}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.fy{fill:var(--land);stroke:var(--border);stroke-width:.8px;vector-effect:non-scaling-stroke}
+.ko{fill:none;stroke:var(--border);stroke-opacity:.35;stroke-width:.5px;vector-effect:non-scaling-stroke}
+.mk{cursor:pointer}
+.mk circle{stroke:var(--panel);stroke-width:1.4px}
+.mk.sel circle{stroke:var(--ink);stroke-width:3px}
+.mk.dim{opacity:.12}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:20px;font-weight:900;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:13px;max-width:280px;display:none;z-index:3}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;height:80vh;min-height:640px;max-height:920px}
+.legend{padding:12px 16px;border-bottom:1px solid var(--line);overflow:auto;flex:0 1 auto;max-height:42%}
+.sbox{padding:0 16px 10px;border-bottom:1px solid var(--line)}
+.legend h3{font-size:13px;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.search{margin-top:10px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.tree{overflow:auto;flex:1 1 300px;min-height:300px;padding:8px 8px 16px}
+.tree details{margin:1px 0}
+.tree summary{list-style:none;cursor:pointer;padding:7px 8px;border-radius:6px;display:flex;align-items:baseline;gap:6px;font-weight:700;text-align:left}
+.tree summary .t{flex:1}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";color:var(--mute);width:12px;flex:none}
+.tree details[open]>summary::before{content:"▾"}
+.tree summary:hover,.leaf:hover{background:var(--tint)}
+.tree summary .c{font-weight:400;color:var(--mute);font-size:13px}
+.tree .tn2{font-size:12.5px;color:var(--mute);padding:2px 8px 6px 26px}
+.leaf{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:5px 8px 5px 26px;border-radius:6px;cursor:pointer;font-size:14px}
+.leaf .ok{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.leaf.sel{background:var(--lilac);font-weight:700}
+.lvl{padding-left:12px}
+@media(max-width:900px){.atlas{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);height:auto;max-height:none;min-height:0}.tree{max-height:460px}.mapbox{height:62vh;min-height:420px}}
+</style>
+<section class="atlas" id="kart" aria-label="Kart over kristen-Norge">
+  <div class="mapbox" id="mapbox">
+    <svg id="map" role="img" aria-label="Norgeskart med kristne organisasjoner og menigheter"></svg>
+    <div class="zoom"><button id="zin" aria-label="Zoom inn">+</button><button id="zout" aria-label="Zoom ut">−</button><button id="zreset" aria-label="Tilbake til oversikt" style="font-size:14px">⌂</button><button id="zall" aria-label="Vis hele landet" style="font-size:12px">NO</button></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <aside class="side">
+    <div class="legend">
+      <h3>Organisasjon (farge)</h3><div class="chips" id="orgChips"></div>
+      <h3>Type enhet (ikon)</h3><div class="chips" id="typeChips"></div>
+    </div>
+    <div class="sbox"><input class="search" id="q" type="search" placeholder="Søk etter navn, kommune, krets eller region" aria-label="Søk"></div>
+    <div class="tree" id="tree"></div>
+  </aside>
+</section>
+
+<style>
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.dl{display:grid;grid-template-columns:9.5em 1fr;gap:6px 14px;margin:14px 0 0;font-size:15px}
+.dl dt{color:var(--mute)}.dl dd{margin:0}
+.badge{display:inline-block;font-size:13px;border-radius:99px;padding:2px 10px;color:#fff;margin:8px 6px 0 0}
+.regn{width:100%;border-collapse:collapse;font-size:15px}
+.regn th,.regn td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.regn th:first-child,.regn td:first-child{text-align:left}
+.regn thead th{font-size:13px;color:var(--mute);font-weight:500}
+.own{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
+.own li{margin:4px 0}
+@media(max-width:760px){.detail{grid-template-columns:1fr}.dl{grid-template-columns:7.5em 1fr}}
+</style>
+<section class="band" id="enhet"><div class="wrap detail">
+  <div id="dInfo"><h2>Velg en enhet</h2><p class="small" style="font-size:15px">Klikk på et ikon i kartet eller et navn i lista for å se adresse, krets eller region, eiere og regnskap.</p></div>
+  <div id="dRegn"></div>
+</div></section>
+
+<style>
+.threads{border-top:1px solid var(--line);background:var(--tint)}
+.tfig{min-width:820px}
+.tfig svg{display:block;width:100%}
+.tl{fill:none;stroke-width:1.6;opacity:.5}
+.tl.unc{stroke-dasharray:5 4}
+.tl.hi{opacity:1;stroke-width:3}
+.tg{cursor:pointer}
+.tg text{font-size:13px;fill:var(--ink)}
+.tg.fade{opacity:.2}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;align-items:center}
+</style>
+<section class="band threads" id="eierskap"><div class="wrap">
+  <h2>Hvem eier skolene? Fra organisasjon via krets, region eller stiftelse til skole</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">Venstre kolonne er organisasjonene, midten er kretser, regioner og stiftelser som eier skoler direkte, og høyre kolonne er skolene. Stiplede tråder betyr at vi bare har funnet organisasjonen som eier, ikke hvilket ledd. Pek på et navn for å følge trådene, og klikk en skole for å finne den i kartet.</p>
+  <div class="tbar" id="tbar"></div>
+  <div class="tbar" id="tlev" style="margin-top:-4px"></div>
+  <div class="scroll"><div class="tfig" id="tfig"><svg id="tsvg"></svg></div></div>
+</div></section>
+
+<style>
+.bhg{border-top:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:8px 40px;margin-top:20px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 140px 40px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font-size:15px}
+.brow:hover{background:var(--tint)}
+.brow i{display:block;height:12px;border-radius:3px}
+.brow b{text-align:right;font-variant-numeric:tabular-nums}
+.bh3{font-size:15px;color:var(--mute);font-weight:500;margin:18px 0 4px}
+</style>
+<section class="band threads" id="leireierskap"><div class="wrap">
+  <h2>Hvem eier overnattingssteder og hoteller?</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">Venstre kolonne er organisasjonene, midten er kretser og regioner som eier stedene, og høyre kolonne er leirsteder, kurssteder, retreatsteder og hoteller. Frittstående steder er gruppert etter eierform, fordi eierne av aksjeselskaper og foreninger ikke går fram av Enhetsregisteret. Stiplede tråder betyr at eierskapet ikke er bekreftet. Pek på et navn for å følge trådene, og klikk et sted for å finne det i kartet.</p>
+  <div class="tbar" id="lbar"></div>
+  <div class="scroll"><div class="tfig" id="lfig"><svg id="lsvg"></svg></div></div>
+</div></section>
+
+<section class="band threads" id="knif"><div class="wrap">
+  <h2>KNIF AS: eid av kristen-Norge</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">KNIF AS eies av organisasjonene selv og leverer regnskap, innkjøp, innsamling, TV-produksjon og forsikring tilbake til dem. Venstre kolonne viser de ti største eierne, høyre kolonne selskapene KNIF AS eier. Pek på et navn for å følge trådene, og klikk et selskap for å finne det i kartet.</p>
+  <div class="scroll"><div class="tfig" id="kfig"><svg id="ksvg"></svg></div></div>
+  <p class="small" id="kNote"></p>
+</div></section>
+
+<section class="band bhg" id="elever"><div class="wrap">
+  <h2>De største skolene</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">Elevtall fra Utdanningsdirektoratet (grunnskole fra Nasjonalt skoleregister, videregående per 1. oktober 2025) og studenttall fra Database for høyere utdanning (2025). Folkehøgskoler og bibelskoler har ingen åpen kilde for elevtall og er ikke med. Klikk en skole for å vise den i kartet.</p>
+  <div class="chips" id="elevMode" style="margin-bottom:10px"></div>
+  <div class="scroll tscroll"><table class="topt" id="elevT"><thead><tr><th>#</th><th>Skole</th><th>Eier</th><th>Elever</th><th>Endring 2023–25</th></tr></thead><tbody></tbody></table></div>
+  <p class="small" id="elevNote"></p>
+</div></section>
+
+<section class="band bhg" id="barnehager"><div class="wrap">
+  <h2>Kristne barnehager</h2>
+  <p class="small" style="max-width:74ch;font-size:15px" id="bLede"></p>
+  <div class="bgrid"><div><h3 class="bh3">Organisasjoner i kartet</h3><div id="bOrg"></div></div><div><h3 class="bh3">Andre eiere og tilknytninger</h3><div id="bAndre"></div></div></div>
+  <p class="small">Klikk en rad for å vise barnehagene i kartet.</p>
+</div></section>
+
+<style>
+.trend{border-top:1px solid var(--line)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);margin-top:20px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.topt{width:100%;border-collapse:collapse;font-size:14px}
+.topt th,.topt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+.topt th:first-child,.topt td:first-child{text-align:left}
+.topt thead th{font-size:12.5px;color:var(--mute);font-weight:500;position:sticky;top:0;background:var(--bg)}
+.topt tbody tr{cursor:pointer}.topt tbody tr:hover{background:var(--tint)}
+.topt td:first-child{display:flex;gap:8px;align-items:center}
+.up{color:light-dark(#1d6b3a,#6fd39a)}.down{color:var(--fel)}
+.tscroll{max-height:540px;overflow:auto}
+.ecbar{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 10px}.ecbar .chips{align-items:center}.ecbar .small{margin-right:4px}
+.ecwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}#okonomi #lineFig{min-height:430px}
+@media(max-width:900px){.ecwrap{grid-template-columns:1fr}}
+.eleg{display:flex;flex-direction:column;gap:2px}.eleg button{all:unset;cursor:pointer;display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;font-size:13.5px}
+.eleg button:hover,.eleg button.on{background:var(--tint)}.eleg button.off{opacity:.35}.eleg .v{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12.5px;text-align:right}
+.ectip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.12);min-width:180px;z-index:3}
+.ectip b{display:block;margin-bottom:4px}.ectip table{border-collapse:collapse}.ectip td{padding:1px 6px 1px 0}.ectip td+td{text-align:right;font-variant-numeric:tabular-nums}
+#line .sr{transition:opacity .15s}#line.hov .sr{opacity:.15}#line.hov .sr.hi{opacity:1}
+#topt th[data-s]{cursor:pointer;white-space:nowrap}#topt th[data-s]:hover{color:var(--ink)}#topt th.so::after{content:' ↓'}#topt th.so.asc::after{content:' ↑'}
+#topt td:nth-child(2),#topt td:nth-child(3),#topt th:nth-child(2),#topt th:nth-child(3){text-align:left}#topt td:nth-child(2),#topt td:nth-child(3){font-size:.92em;color:var(--mute)}
+#topt td{white-space:nowrap}#topt td:first-child{white-space:normal;min-width:220px}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section class="band bhg" id="verdier"><div class="wrap">
+  <h2>Hvem sitter på verdiene?</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">Samlet egenkapital, eiendeler og gjeld i siste innleverte regnskap (2025, ellers 2024) for enhetene i kartet, fordelt på eierorganisasjon. Gjeld er eiendeler minus egenkapital. Bare kirkesamfunn og organisasjoner som faktisk eier enhetene er med; samlekategorier som misjon, bistand og diakoni, medier, frittstående leirsteder og andre eiere er holdt utenfor. Enheter som eies av flere organisasjoner sammen er fordelt likt på eierne; klikk en organisasjon for å se andelene fra delt eierskap. Bare enheter som leverer regnskap til Regnskapsregisteret er med, det vil si aksjeselskaper, stiftelser og noen foreninger. De fleste menigheter, bedehus og lokallag leverer ikke regnskap. Den norske kirke er ikke med ennå.</p>
+  <div class="pgrid"><div><h3 class="bh3">Egenkapital</h3><div class="pie" id="pieEK"></div></div><div><h3 class="bh3">Eiendeler</h3><div class="pie" id="pieEI"></div></div><div><h3 class="bh3">Gjeld</h3><div class="pie" id="pieGJ"></div></div></div>
+  <p class="small">Klikk en bit eller et navn for å se hvilke enheter tallene kommer fra.</p>
+  <div id="pieDet" class="pdet" hidden></div>
+</div></section>
+
+<section class="band bhg" id="medier"><div class="wrap">
+  <h2>Kristne medier</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">TV- og radiokanaler, aviser og blader, forlag og bokhandler og medieproduksjon, med driftsinntekter, egenkapital og gjeld fra Regnskapsregisteret (siste regnskapsår) der de leverer regnskap. Klikk en rad for å vise enheten i kartet.</p>
+  <div class="scroll tscroll"><table class="topt" id="medT"><thead><tr><th>Enhet</th><th>Type</th><th>Inntekter 2025</th><th>Egenkapital</th><th>Gjeld</th><th>Endring inntekter 2023–25</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:34px;font-size:22px">Hvem eier de kristne mediene?</h3>
+  <p class="small" style="max-width:74ch;font-size:15px">Eierskap i aksjeselskapene, fra aksjonærregisteret. Til venstre står eierne, i midten holdingselskaper og til høyre mediene. Tykkere tråd betyr større eierandel. Privatpersoner er slått sammen per selskap. Pek på et navn for å følge trådene, og klikk et medium for å finne det i kartet.</p>
+  <div class="scroll"><div class="tfig" id="mofig"><svg id="mosvg"></svg></div></div>
+  <p class="small" id="moNote"></p>
+  <h2 style="margin-top:40px">Misjon, bistand og diakoni</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">Misjons-, bistands- og diakonale organisasjoner med lokallag, stiftelser og selskaper, med driftsinntekter fra Regnskapsregisteret der de leverer regnskap. Velg selskapsform for å filtrere. Medlemstall er hentet fra organisasjonenes egne årsmeldinger der de er oppgitt; de fleste oppgir ikke medlemstall.</p>
+  <div class="chips" id="mbMode" style="margin-bottom:10px"></div>
+  <div class="scroll tscroll"><table class="topt" id="mbT"><thead><tr><th>Organisasjon</th><th>Selskapsform</th><th class="mcol">Medlemmer</th><th>Inntekter 2025</th><th>Endring 2023–25</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,56px);margin-top:18px}
+.pie{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center}
+.pie svg{width:112px;height:112px}
+.pie path,.pie li{cursor:pointer}.pie li:hover{background:var(--tint)}.pie path:hover{opacity:.8}
+.nomed .mcol{display:none}
+#mbT tr.grp td:first-child span{font-weight:700}
+#mbT tr.grp .tog{display:inline-block;width:14px;margin-right:4px;color:var(--mute);transition:transform .15s}
+#mbT tr.grp[aria-expanded="true"] .tog{transform:rotate(90deg)}
+#mbT tr.sub td:first-child{padding-left:34px}
+#mbT tr.sub{font-size:.94em}
+#mbT tr.sub[hidden]{display:none}
+.delt{color:var(--p);font-weight:600}
+.pdet{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.pdh{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}.pdh h3{margin:0;font-size:18px}.pdet tbody tr{cursor:pointer}.pdet tbody tr:hover{background:var(--tint)}
+.pie ul{list-style:none;margin:0;padding:0;font-size:13px}
+.pie li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.pie li>span:first-of-type{overflow-wrap:anywhere;hyphens:auto}
+.pie li i{width:12px;height:12px;border-radius:50%}
+.pie li b{font-weight:600;font-variant-numeric:tabular-nums}
+.pie li span.m{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px}
+@media(max-width:560px){.pie{grid-template-columns:1fr}}
+</style>
+
+<section class="band trend" id="okonomi"><div class="wrap">
+  <h2>Skoleøkonomien 2023–2025</h2>
+  <p class="small" style="max-width:74ch;font-size:15px">Hvor mye penger går gjennom de kristne skolene, og hvem eier dem? Velg om du vil se skolene gruppert etter eier eller etter skoletype, og hvilket tall du vil se. Pek på en linje for å se tallene. Klikk en linje eller en forklaring for å vise bare de skolene i tabellen under.</p>
+  <div class="ecbar">
+    <div class="chips" id="trendMode"><span class="small">Grupper:</span><button class="chip" aria-pressed="true" data-m="eier">Etter eier</button><button class="chip" aria-pressed="false" data-m="type">Etter skoletype</button></div>
+    <div class="chips" id="trendMet"><span class="small">Vis:</span><button class="chip" aria-pressed="true" data-m="inntekter">Driftsinntekter</button><button class="chip" aria-pressed="false" data-m="resultat">Resultat</button><button class="chip" aria-pressed="false" data-m="egenkapital">Egenkapital</button><button class="chip" aria-pressed="false" data-m="eiendeler">Eiendeler</button></div>
+  </div>
+  <div class="ecwrap"><div class="fig" id="lineFig"><svg id="line"></svg><div class="ectip" id="ectip" hidden></div></div>
+  <div id="lineLegend" class="eleg"></div></div>
+  <p class="small" id="trendNote" style="font-size:13px;margin-top:8px"></p>
+
+  <h3 style="margin-top:36px;font-size:22px" id="sktTitle">Alle skolene</h3>
+  <div class="chips" id="sktFilt" style="margin:8px 0 10px"></div>
+  <div class="scroll tscroll"><table class="topt" id="topt"><thead><tr>
+    <th data-s="navn">Skole</th><th data-s="type">Skoletype</th><th data-s="eier">Eier</th><th data-s="elev">Elever/<br>studenter</th><th data-s="i23">Inntekter<br>2023</th><th data-s="i25">Inntekter<br>2025</th><th data-s="ch">Endring</th><th data-s="res">Resultat<br>2025</th><th data-s="marg">Margin</th><th data-s="ek">Egen&shy;kapital</th><th data-s="gj">Gjeld</th><th data-s="ipe">Inntekt<br>per elev</th><th data-s="ans">Ansatte</th></tr></thead><tbody></tbody></table></div>
+  <p class="small" id="sktNote">Beløp i millioner kroner fra Regnskapsregisteret, siste regnskapsår. Gjeld er eiendeler minus egenkapital. Margin er resultat delt på driftsinntekter. Inntekt per elev er bare regnet ut der elevtallet er kjent, og er i tusen kroner. Klikk en kolonneoverskrift for å sortere, og en rad for å vise skolen i kartet.</p>
+</div></section>
+
+<style>
+.cov{background:linear-gradient(160deg,#3A12A8,#1d0a5c);color:#fff}
+.cov h2,.cov h3{color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:22px}
+.cgrid b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:900;line-height:1}
+.cov p,.cov ul{max-width:74ch}
+.cov ul{padding-left:18px}
+.cov .small{color:#d6ccff}
+.cov a{color:#fff}
+</style>
+<section class="band cov" id="dekning"><div class="wrap">
+  <h2>Hva registrene viser, og hva de ikke viser</h2>
+  <div class="cgrid" id="cgrid"></div>
+  <h3 style="margin-top:30px;font-size:20px">Slik er dataene bygget</h3>
+  <ul>
+    <li>Enhetene er hentet fra Enhetsregisteret, regnskapene fra Regnskapsregisteret, og plassert på kartet med Kartverkets adresse- og stedsnavnsøk.</li>
+    <li>ImF-foreninger som står på kretsens egen liste er merket ✓. Andre er plassert i krets etter kommune.</li>
+    <li>Pinsebevegelsens menigheter er hentet fra Pinsebevegelsens egen kirkeoversikt, og Ungdom i Oppdrags baser fra ywam.no.</li>
+    <li>Regionene til NLM, Normisjon og Pinsebevegelsen følger organisasjonenes egne regiongrenser.</li>
+    <li>Eierskap til skoler er hentet fra skolenes egne sider, Wikipedia, NLAs vedtekter og organisasjonenes skoleoversikter. Kilden står i detaljvisningen.</li>
+  </ul>
+  <h3 style="margin-top:22px;font-size:20px">Rettelser og avgrensninger</h3>
+  <ul id="logg"></ul>
+  <p class="small" style="margin-top:24px">Et produkt fra Dagen Marked. Kan inneholde feil. Kilder: Dagen Herberge (a.dagen.no/herberge), Brønnøysundregistrene (NLOD), Kartverket, imf.no og kretsenes nettsider, nlm.no, misjonssambandetskoler.no, normisjon.no, pinsebevegelsen.no, evangeliesenteret.no, ywam.no, nla.no, vid.no, mf.no, skolenes nettsider og no.wikipedia.org. Data hentet 8. og 14. desember 2026.</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const ORGS=[{k:'ImF',l:'ImF',full:'Indremisjonsforbundet (ImF)',reg:'Kretser',c:'var(--imf)'},{k:'NLM',l:'NLM',full:'Norsk Luthersk Misjonssamband (NLM)',reg:'Regioner',c:'var(--nlm)'},{k:'Normisjon',l:'Normisjon',full:'Normisjon',reg:'Regioner',c:'var(--nor)'},{k:'Pinsebevegelsen',l:'Pinsebevegelsen',full:'Pinsebevegelsen i Norge',reg:'Regioner',c:'var(--pin)'},{k:'Ungdom i Oppdrag',l:'Ungdom i Oppdrag',full:'Ungdom i Oppdrag (YWAM)',reg:'Baser',c:'var(--uio)'},{k:'DELK',l:'DELK',full:'Det evangelisk-lutherske kirkesamfunn (DELK)',reg:'Regioner',c:'var(--delk)'},{k:'Frikirken',l:'Frikirken',full:'Den Evangelisk Lutherske Frikirke',reg:'Presbyterier',c:'var(--fri)'},{k:'Misjonskirken',l:'Misjonskirken',full:'Misjonskirken Norge',reg:'Fylker',byK:1,c:'light-dark(#00897b,#4dd0c1)'},
+{k:'Frelsesarmeen',l:'Frelsesarmeen',full:'Frelsesarmeen',reg:'Fylker',byK:1,c:'light-dark(#d32f2f,#ff7b7b)'},
+{k:'Baptistsamfunnet',l:'Baptistsamfunnet',full:'Baptistsamfunnet (Baptistkirken Norge)',reg:'Fylker',byK:1,c:'light-dark(#5e35b1,#a98bff)'},
+{k:'Metodistkirken',l:'Metodistkirken',full:'Metodistkirken i Norge',reg:'Fylker',byK:1,c:'light-dark(#ef6c00,#ffb06a)'},
+{k:'De Frie Evangeliske Forsamlinger',l:'DFEF',full:'De Frie Evangeliske Forsamlinger (DFEF)',reg:'Fylker',byK:1,c:'light-dark(#0097a7,#5fdcea)'},
+{k:'Den katolske kirke',l:'Den katolske kirke',full:'Den katolske kirke',reg:'Bispedømmer',byK:1,c:'light-dark(#795548,#c9a492)'},
+{k:'Kristent Nettverk',l:'Kristent Nettverk',full:'Kristent Nettverk (Kristent Fellesskap)',reg:'Fylker',byK:1,c:'light-dark(#689f38,#a8d672)'},
+{k:'Den Lutherske Kirke i Norge',l:'DLKN',full:'Den Lutherske Kirke i Norge',reg:'Fylker',byK:1,c:'light-dark(#9c27b0,#dc8bec)'},
+{k:'BCC',l:'BCC',full:'Brunstad Christian Church (BCC)',reg:'Fylker',byK:1,c:'light-dark(#455a64,#9fb3bd)'},
+{k:'NMS',l:'NMS',full:'Det Norske Misjonsselskap (NMS)',reg:'Fylker',byK:1,c:'light-dark(#3949ab,#8c9eff)'},
+{k:'Andre lutherske organisasjoner',l:'Lekmannsmisjonen, Laget, Søndagsskolen',full:'Andre lutherske organisasjoner (Lekmannsmisjonen, Laget, Søndagsskolen Norge)',reg:'Organisasjoner',byK:1,c:'light-dark(#546e7a,#a4b6bf)'},
+{k:'Frittstående karismatiske',l:'Frittstående karismatiske',full:'Frittstående pinse-karismatiske menigheter',reg:'Fylker',byK:1,c:'light-dark(#9e9d24,#d8d65a)'},
+{k:'Misjon og bistand',l:'Misjon, bistand og diakoni',full:'Misjon, bistand og diakoni',reg:'Organisasjoner',byK:1,c:'light-dark(#0d47a1,#7fb0ff)'},
+{k:'Kristne medier',l:'Kristne medier',full:'Kristne medier: TV, radio, aviser og forlag',reg:'Medietyper',byK:1,c:'light-dark(#c2185b,#ff8ab8)'},
+{k:'Leir- og kurssteder',l:'Leir- og kurssteder',full:'Frittstående leirsteder, kurssteder og retreatsteder',reg:'Fylker',byK:1,c:'light-dark(#2e7d32,#81c784)'},
+{k:'Fellesorganer og interesse',l:'Fellesorganer og interesse',full:'Fellesorganer og interesseorganisasjoner',reg:'Organisasjoner',byK:1,c:'light-dark(#6d4c41,#bcaaa4)'},
+{k:'Andre',l:'Andre eiere',full:'Andre kristne eiere (skoler og barnehager)',reg:'Tilknytning',c:'var(--oth)'},{k:'Felles',l:'Flere organisasjoner',c:'var(--fel)'}];
+const MAINO=ORGS.filter(o=>o.k!=='Felles');
+const IC={
+ ledd:'M12 2.5l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 16.4l-5.4 2.9 1-6.1L3.2 8.9l6.1-.8z',
+ bedehus:'M11 1.5h2v2.5h2.2v2H13v2.2l7 5.3V22h-5.5v-5h-5v5H4v-8.5l7-5.3V6H8.8V4H11z',
+ skole:'M12 3.5L.8 9 12 14.5 21 10.1V16h2V9zM5 12.4v3.9c0 1.8 3.1 3.4 7 3.4s7-1.6 7-3.4v-3.9l-7 3.4z',
+ leir:'M12 3l-1.2 2.1L1.5 21h7.2L12 14.7l3.3 6.3h7.2L13.2 5.1z',
+ barnehage:'M12 2.5a3.2 3.2 0 110 6.4 3.2 3.2 0 010-6.4zM6.5 10.5l5.5 1.8 5.5-1.8 1 2.6-4.5 1.6V21h-2.5v-4.5h-1V21H10v-6.3L5.5 13z',
+ inst:'M9 3h6a1 1 0 011 1v2h4.5A1.5 1.5 0 0122 7.5V19a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 012 19V7.5A1.5 1.5 0 013.5 6H8V4a1 1 0 011-1zm1 3h4V5h-4z',
+ usikker:'M11 17.5h2.4V20H11zM12.2 3.5c-3 0-5.2 2-5.3 4.9h2.5c.1-1.5 1.2-2.6 2.8-2.6 1.5 0 2.6 1 2.6 2.3 0 2.6-4.1 2.4-4.1 6.6h2.4c0-3.1 4.2-3.4 4.2-6.7 0-2.6-2.2-4.5-5.1-4.5z'};
+const TYPES=[
+ {k:'ledd',l:'Nasjonalt, krets, region',m:['Nasjonalt','Krets','Region'],r:10},
+ {k:'bedehus',l:'Forening, bedehus, menighet',m:['Lokal forening'],r:7.5},
+ {k:'skole',l:'Skole',m:['Skole'],r:8.5},
+ {k:'leir',l:'Leirsted',m:['Leirsted'],r:8.5},
+ {k:'barnehage',l:'Barnehage',m:['Barnehage'],r:8},
+ {k:'inst',l:'Organisasjon, institusjon, selskap',m:['Institusjon','Selskap/eiendom'],r:8},
+ {k:'usikker',l:'Usikker tilhørighet',m:['Usikker tilhørighet'],r:7}];
+const tDef=t=>TYPES.find(x=>x.m.includes(t))||TYPES[1];
+const okey=u=>u.orgs.length>1?'Felles':u.orgs[0];
+const oCol=u=>u.type==='Usikker tilhørighet'?'var(--grey)':ORGS.find(o=>o.k===okey(u)).c;
+const orgCol=k=>(ORGS.find(o=>o.k===k)||{c:'var(--oth)'}).c;
+const ico=(t,c,s=18)=>`<svg width="${s}" height="${s}" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="${c}"/><path d="${IC[tDef(t).k]}" transform="translate(-7.2 -7.2) scale(.6)" fill="#fff"/></svg>`;
+const YRS=['2023','2024','2025'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('nb-NO');
+const mill=v=>v==null?'–':(v/1e6).toLocaleString('nb-NO',{minimumFractionDigits:1,maximumFractionDigits:1});
+const title=s=>/[a-zæøå]/.test(s)?s:s.toLowerCase().replace(/(^|[\s(\-/,.])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/ (Og|I|For|Av|På|Til|Med) /g,(m,w)=>' '+w.toLowerCase()+' ').replace(/\bImf\b/g,'ImF').replace(/\bNlm\b/g,'NLM').replace(/\bNla\b/g,'NLA').replace(/\bImi\b/g,'IMI').replace(/\b(As|Sa|Sti|Kvs|Vgs|Vid|Mf|Tf|Uio|Nms|Hlt|Delk)\b/g,m=>m==='Uio'?'UiO':m.toUpperCase());
+const onO=new Set(ORGS.map(o=>o.k)),onT=new Set(TYPES.map(t=>t.k));
+let U=[],sel=null,q='',STAT={},KNIF=null,MEDO=null;
+
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('fylker.topo.json').then(r=>r.json()),fetch('kommuner.topo.json').then(r=>r.json())]).then(([D,fy,ko])=>{
+  STAT=D.kretsstat||{};KNIF=D.knif||null;MEDO=D.medieeiere||null;
+  U=D.enheter.map((u,i)=>({...u,id:u.org||('x'+i),vis:u.underenhet?u.vis_navn:title(u.navn),last:lastInc(u)}));
+  document.getElementById('logg').innerHTML=(D.logg||[]).concat(['Nordhordland Indremisjon er flyttet til kontoret i Holtermandsvegen 3, Frekhaug. Enheter der Brønnøysund bare har postnummer er plassert etter adresse, stedsnavn eller midtpunktet i postnummeret.','24 foreninger med «indremisjon» i navnet på Østlandet og i Sogn og Fjordane er flyttet fra ImF til Normisjon som «usikker tilhørighet».']).map(l=>`<li>${esc(l)}</li>`).join('');
+  head(); chips(); map(fy,ko); komFunn(ko); tree(); threads(); threads({type:'Leirsted',f:'leireier',bar:'lbar',svg:'lsvg',fig:'lfig',ic:'leir',one:'Overnattingssted',many:'overnattingssteder',Many:'Overnattingssteder',mid:'Krets, region eller eierform'}); knif(); elever(); bhg(); lesere(); trend(); cover();
+}).catch(e=>{document.getElementById('lede').textContent='Kunne ikke laste data: '+e.message});
+
+function lastInc(u){const r=u.regnskap||{};const y=Object.keys(r).sort().pop();return y?r[y].inntekter||0:0}
+const full=u=>u.regnskap&&YRS.every(y=>u.regnskap[y]);
+const sumBy=(f,y)=>U.filter(f).reduce((s,u)=>s+((u.regnskap||{})[y]?.inntekter||0),0);
+const isSk=u=>u.type==='Skole'||!!u.skoleselskap;
+const isS=u=>isSk(u)&&full(u)&&!u.deleid;
+const G={nla:u=>u.org==='995189186'};ORGS.forEach(o=>G[o.k]=u=>isS(u)&&okey(u)===o.k);
+const lesTxt=l=>[l.g!=null?`${String(l.g).replace('.',',')} % går til gudstjeneste her`:'',l.f!=null?`${String(l.f).replace('.',',')} % er frivillige her`:'',l.n?`nevnt av ca. ${l.n} som faste gavemottakere`:''].filter(Boolean).join(', ');
+const pct=(a,b)=>Math.round((b/a-1)*100);
+
+function head(){
+  const n=k=>U.filter(u=>u.orgs.includes(k)).length;
+  document.getElementById('lede').innerHTML=`Nå med ${MAINO.filter(o=>o.k!=='Andre').length} kirkesamfunn og organisasjoner, i tillegg til andre kristne eiere: <b>${nf.format(U.length)}</b> enheter, hvorav ${nf.format(U.filter(u=>u.type==='Skole').length)} skoler.`;
+  const lv=(u,f)=>{const r=u.regnskap||{};const y=['2025','2024'].find(y=>r[y]&&r[y][f]!=null);return y?r[y][f]:0};
+  const sumF=f=>U.reduce((s,u)=>s+lv(u,f),0),mrd=v=>[(v/1e9).toLocaleString('nb-NO',{maximumFractionDigits:1}),'mrd. kr'];
+  const ek=sumF('egenkapital'),ei=sumF('eiendeler'),inn=sumF('inntekter'),nR=U.filter(u=>lv(u,'eiendeler')).length,ct=t=>U.filter(u=>u.type===t).length;
+  const I={org:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',kirke:'<path d="M12 2v4M10 4h4M6 21V11l6-4 6 4v10M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/>',skole:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',bhg:'<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>',leir:'<path d="M3 20L12 4l9 16zM12 4v16M8.5 20l3.5-6 3.5 6"/>',enh:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    ek:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',ei:'<path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/>',gj:'<path d="M4 7h16v12H4zM4 11h16M8 15h3"/>',inn:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',sk:'<path d="M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H7"/>'};
+  const card=(ic,v,lab,hero)=>{const [n,u]=Array.isArray(v)?v:[nf.format(v),''];return`<div class="kpi${hero?' hero':''}"><div class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[ic]}</svg></div><b>${esc(n)}${u?`<small>${esc(u)}</small>`:''}</b><span>${esc(lab)}</span></div>`};
+  const nOrg=MAINO.filter(o=>o.k!=='Andre').length;
+  document.getElementById('kpis').innerHTML=`<div class="kgrid">
+    <div class="kgrp"><h3>Tilstedeværelse</h3><div class="kpis">
+      ${card('enh',U.length,'enheter i kartet')}${card('org',nOrg,'organisasjoner')}${card('kirke',ct('Lokal forening'),'menigheter og lokallag')}
+      ${card('skole',ct('Skole'),'skoler')}${card('bhg',ct('Barnehage'),'barnehager')}${card('leir',ct('Leirsted'),'leir- og kurssteder')}
+    </div></div>
+    <div class="kgrp eco"><h3>Økonomi, siste regnskapsår</h3><div class="kpis">
+      ${card('ek',mrd(ek),'samlet formue (egenkapital)',true)}${card('ei',mrd(ei),'samlede eiendeler')}
+      ${card('gj',mrd(ei-ek),'samlet gjeld')}${card('inn',mrd(inn),'samlede driftsinntekter')}
+    </div><p class="knote">Gjelder de ${nf.format(nR)} enhetene som leverer regnskap til Regnskapsregisteret. Gjeld er eiendeler minus egenkapital. Skolene alene hadde ${mrd(sumBy(isS,'2025')).join(' ')} i driftsinntekter i 2025.</p></div>
+  </div>`;
+  const mrdS=v=>(v/1e9).toLocaleString('nb-NO',{maximumFractionDigits:2})+' milliarder',milS=v=>nf.format(Math.round(v/1e6))+' millioner';
+  const gj=u=>Math.max(0,(lv(u,'eiendeler')||0)-(lv(u,'egenkapital')||0)),nm=u=>u.vis_navn||u.vis,ol=k=>(ORGS.find(o=>o.k===k)||{}).l||k;
+  const by={ek:{},ei:{}};U.forEach(u=>{const e=lv(u,'egenkapital'),a=lv(u,'eiendeler');Object.entries(shareMap(u)).forEach(([k,fr])=>{if(NOTOWN.has(k))return;if(e)by.ek[k]=(by.ek[k]||0)+e*fr;if(a)by.ei[k]=(by.ei[k]||0)+a*fr})});
+  const gjO=Object.keys(by.ei).map(k=>[k,by.ei[k]-(by.ek[k]||0)]).sort((a,b)=>b[1]-a[1]),ekO=Object.entries(by.ek).sort((a,b)=>b[1]-a[1]);
+  const grad=Object.keys(by.ei).filter(k=>by.ei[k]>1e8).map(k=>[k,Math.round((by.ei[k]-(by.ek[k]||0))/by.ei[k]*100)]).sort((a,b)=>b[1]-a[1]);
+  const topU=[...U].filter(u=>lv(u,'egenkapital')>0).sort((a,b)=>lv(b,'egenkapital')-lv(a,'egenkapital'));const totEK=topU.reduce((s,u)=>s+lv(u,'egenkapital'),0),t10=topU.slice(0,10).reduce((s,u)=>s+lv(u,'egenkapital'),0);
+  const eiend=U.filter(u=>u.type==='Selskap/eiendom').reduce((s,u)=>s+(lv(u,'eiendeler')||0),0);
+  const gjU=[...U].sort((a,b)=>gj(b)-gj(a));const neg=U.filter(u=>lv(u,'egenkapital')!=null&&lv(u,'egenkapital')<0).sort((a,b)=>lv(a,'egenkapital')-lv(b,'egenkapital'));
+  const F=[[`${ol(ekO[0][0])} er rikest og har mest gjeld`,`${ol(ekO[0][0])} har ${mrdS(ekO[0][1])} kroner i egenkapital og ${mrdS(gjO[0][1])} i gjeld. ${ol(ekO[1][0])} følger med ${mrdS(ekO[1][1])} i egenkapital og ${mrdS(gjO.find(x=>x[0]===ekO[1][0])[1])} i gjeld. Andeler av skoler med flere eiere er regnet med.`],
+    [`Høyest gjeldsgrad har ${ol(grad[0][0])} og ${ol(grad[1][0])}`,`Gjelden utgjør ${grad[0][1]} prosent av eiendelene i ${ol(grad[0][0])} og ${grad[1][1]} prosent i ${ol(grad[1][0])}. Lavest blant organisasjonene med mer enn 100 millioner i eiendeler ligger ${ol(grad[grad.length-1][0])} (${grad[grad.length-1][1]} %) og ${ol(grad[grad.length-2][0])} (${grad[grad.length-2][1]} %).`],
+    [`Formuen ligger i eiendom`,`${Math.round(t10/totEK*100)} prosent av formuen ligger i ti enheter. Størst er ${nm(topU[0])} (${milS(lv(topU[0],'egenkapital'))}), ${nm(topU[1])} (${milS(lv(topU[1],'egenkapital'))}), ${nm(topU[2])} (${milS(lv(topU[2],'egenkapital'))}) og ${nm(topU[3])} (${milS(lv(topU[3],'egenkapital'))}). Eiendoms- og driftsselskapene har til sammen ${mrdS(eiend)} i eiendeler.`],
+    [`Den største enkeltgjelden er ${nm(gjU[0])}s`,`${nm(gjU[0])} har ${mrdS(gj(gjU[0]))} kroner i gjeld. Nummer to er ${nm(gjU[1])} med ${milS(gj(gjU[1]))}.`],
+    [`${neg.length} enheter har negativ egenkapital`,`Blant dem er ${neg.slice(0,4).map(u=>`${nm(u)} (−${milS(-lv(u,'egenkapital'))})`).join(', ')}. Tallene er hentet fra siste innleverte regnskap og bør sjekkes mot årsregnskapet før de brukes.`]];
+  document.getElementById('funn').innerHTML=F.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+  window.__funnBase=document.getElementById('funn').innerHTML;
+}
+
+function chips(){
+  const oc=document.getElementById('orgChips'),tc=document.getElementById('typeChips');
+  oc.innerHTML=ORGS.map(o=>`<button class="chip" aria-pressed="true" data-k="${o.k}"><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="${o.c}"/></svg>${esc(o.l)} <span class="small">${U.filter(u=>okey(u)===o.k).length}</span></button>`).join('');
+  tc.innerHTML=TYPES.map(t=>`<button class="chip" aria-pressed="true" data-k="${t.k}">${ico(t.m[0],t.k==='usikker'?'var(--grey)':'var(--ink)',18)}${esc(t.l)} <span class="small">${U.filter(u=>tDef(u.type).k===t.k).length}</span></button>`).join('');
+  const tog=(set,e)=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;set.has(k)?set.delete(k):set.add(k);b.setAttribute('aria-pressed',set.has(k));paint();tree()};
+  oc.onclick=e=>tog(onO,e); tc.onclick=e=>tog(onT,e);
+  document.getElementById('q').oninput=e=>{q=e.target.value.trim().toLowerCase();paint();tree()};
+}
+const shown=u=>onO.has(okey(u))&&onT.has(tDef(u.type).k);
+const ALI={'Videregående':'vgs videregående vidaregåande','Grunnskole og vgs':'vgs videregående vidaregåande grunnskole ungdomsskole barneskole','Grunnskole':'grunnskole barneskole ungdomsskole','Ungdomsskole':'ungdomsskole grunnskole','Folkehøgskole':'folkehøgskole fhs','Bibelskole':'bibelskole','Høyere utdanning':'høyskole høgskole universitet'};
+const hay=u=>u.__h||(u.__h=[u.vis,u.navn,u.vis_navn,u.kommune,u.poststed,u.krets,u.bedehus,u.skoletype,ALI[u.skoletype],(u.alias||[]).join(' '),u.org].filter(Boolean).join(' ').toLowerCase().replace(/[.,()\-]/g,' '));
+const match=u=>shown(u)&&(!q||q.replace(/[.,()\-]/g,' ').split(/\s+/).filter(Boolean).every(t=>hay(u).includes(t)));
+
+let svg,g,proj,zoom,mk,W,H,started=false;
+function map(fy,ko){
+  svg=d3.select('#map'); g=svg.append('g');
+  const F=topojson.feature(fy,fy.objects.fylker),K=topojson.mesh(ko,ko.objects.kommuner,(a,b)=>a!==b);
+  proj=d3.geoTransverseMercator().rotate([-15,0]); const path=d3.geoPath(proj);
+  const box=document.getElementById('mapbox');
+  const order={inst:1,barnehage:1,bedehus:0,usikker:0,leir:2,skole:3,ledd:4};
+  const fit=()=>{W=box.clientWidth;H=box.clientHeight;proj.fitExtent([[20,20],[W-20,H-20]],F);
+    g.selectAll('*').remove();
+    g.append('g').selectAll('path').data(F.features).join('path').attr('class','fy').attr('d',path);
+    g.append('path').datum(K).attr('class','ko').attr('d',path);
+    const k0=W<600?.85:1;
+    const ord=U.filter(u=>!u.nomap).sort((a,b)=>order[tDef(a.type).k]-order[tDef(b.type).k]);
+    mk=g.append('g').selectAll('g').data(ord).join('g').attr('class','mk')
+      .html(d=>{const r=tDef(d.type).r*k0;return`<circle r="${r}" fill="${oCol(d)}"/><path d="${IC[tDef(d.type).k]}" transform="translate(${-r*.62} ${-r*.62}) scale(${r*.0517})" fill="#fff"/>`})
+      .on('mousemove',(e,d)=>tip(e,d)).on('mouseleave',()=>tipEl.style.display='none').on('click',(e,d)=>pick(d.id,false));
+    paint(); applyZ();
+    if(!started){started=true;home(0)}
+  };
+  zoom=d3.zoom().scaleExtent([.7,80]).on('zoom',applyZ); svg.call(zoom);
+  new ResizeObserver(fit).observe(box);
+  document.getElementById('zin').onclick=()=>svg.transition().duration(300).call(zoom.scaleBy,1.8);
+  document.getElementById('zout').onclick=()=>svg.transition().duration(300).call(zoom.scaleBy,1/1.8);
+  document.getElementById('zreset').onclick=()=>home(400);
+  document.getElementById('zall').onclick=()=>svg.transition().duration(400).call(zoom.transform,d3.zoomIdentity);
+}
+function fitT(list){const xy=list.map(d=>proj([d.lon,d.lat]));const[x0,x1]=d3.extent(xy,p=>p[0]),[y0,y1]=d3.extent(xy,p=>p[1]);const k=Math.min(40,0.85/Math.max((x1-x0+40)/W,(y1-y0+40)/H));return d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2)}
+function home(ms){const L=U.filter(u=>u.lat&&u.lat<64.5);(ms?svg.transition().duration(ms):svg).call(zoom.transform,fitT(L))}
+function applyZ(e){const t=e?e.transform:d3.zoomTransform(svg.node());g.attr('transform',t);
+  g.selectAll('.ko').style('stroke-opacity',t.k>3?.6:.3);
+  if(mk)mk.attr('transform',d=>{const[x,y]=proj([d.lon,d.lat]);return`translate(${x},${y}) scale(${1/t.k})`});}
+const tipEl=document.getElementById('tip');
+function tip(e,d){const b=document.getElementById('mapbox').getBoundingClientRect();tipEl.style.display='block';
+  tipEl.textContent=`${d.vis} · ${d.orgs.join(' + ')} · ${d.type}${d.kommune?' · '+d.kommune:''}${d.last?' · '+mill(d.last)+' mill. kr':''}`;
+  tipEl.style.left=Math.min(e.clientX-b.left+12,b.width-290)+'px';tipEl.style.top=(e.clientY-b.top+12)+'px'}
+function paint(){if(!mk)return;mk.style('display',d=>shown(d)?null:'none').classed('dim',d=>!match(d)).classed('sel',d=>d.id===sel);if(sel)mk.filter(d=>d.id===sel).raise()}
+function zoomTo(list){list=list.filter(d=>d.lat);if(!list.length)return;let t=fitT(list);if(list.length===1){const p=proj([list[0].lon,list[0].lat]);t=d3.zoomIdentity.translate(W/2,H/2).scale(14).translate(-p[0],-p[1])}svg.transition().duration(600).call(zoom.transform,t)}
+
+/* ---------- hierarki ---------- */
+let GROUPS={};
+function tree(){
+  const el=document.getElementById('tree'),V=U.filter(match),open=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.id));GROUPS={};
+  const sortN=(a,b)=>a.vis.localeCompare(b.vis,'nb');
+  const leaf=u=>`<button class="leaf${u.id===sel?' sel':''}" data-id="${esc(u.id)}">${ico(u.type,oCol(u),18)}<span>${esc(u.bedehus&&!u.utenorg?u.bedehus:u.vis)}</span>${u.skoletype==='Grunnskole og vgs'?'<span class="ok" title="Grunnskole og videregående i samme selskap">grunnskole + vgs</span>':''}${u.orgs.length>1?`<span class="ok">${esc(u.orgs.map(k=>k==='Misjon og bistand'?'Misjon, bistand og diakoni':k).join(' + '))}</span>`:''}${u.tilordning==='bekreftet'&&u.type==='Lokal forening'&&u.orgs[0]==='ImF'?'<span class="ok" title="Står på kretsens egen liste">✓</span>':''}${u.utenorg&&u.type!=='Region'?'<span class="ok" title="Uten eget organisasjonsnummer">u/org.nr.</span>':''}${u.nomap&&u.type!=='Region'?'<span class="ok" title="Mangler adresse">ikke i kart</span>':''}</button>`;
+  const grp=(id,label,list,inner,note)=>{if(!list.length)return'';GROUPS[id]=list;return`<details data-id="${esc(id)}"${open.has(id)||q?' open':''}><summary data-g="${esc(id)}"><span class="t">${esc(label)}</span><span class="c">${list.length}</span></summary>${note?`<div class="tn2">${esc(note)}</div>`:''}<div class="lvl">${inner??[...list].sort(sortN).map(leaf).join('')}</div></details>`};
+  const unitTree=(id,list,isImf)=>{
+    const office=list.filter(u=>['Krets','Region'].includes(u.type)&&!(u.nomap&&u.utenorg&&u.type==='Region'&&u.orgs[0]==='Pinsebevegelsen'));
+    const listed=isImf?list.filter(u=>u.type==='Lokal forening'&&u.tilordning==='bekreftet'):[];
+    const other=list.filter(u=>u.type==='Lokal forening'&&!listed.includes(u));
+    const inst=list.filter(u=>['Leirsted','Institusjon','Barnehage','Selskap/eiendom'].includes(u.type));
+    const sk=list.filter(u=>u.type==='Skole');
+    const uns=list.filter(u=>u.type==='Usikker tilhørighet');
+    const st=STAT[id.split(':').slice(1).join(':')];
+    return (st?`<div class="tn2">Egne tall: ${esc(st.tekst)}.</div>`:'')+office.map(leaf).join('')+
+      grp(id+':s','Skoler',sk)+
+      grp(id+':l','Bedehus og foreninger på kretsens liste',listed)+
+      grp(id+':o',isImf?(listed.length?'Andre registrerte foreninger (ikke på lista)':'Registrerte foreninger (ikke bekreftet av kretsen)'):'Foreninger, bedehus og menigheter',other)+
+      grp(id+':i','Organisasjoner, leirsteder, barnehager og selskaper',inst)+
+      grp(id+':u','Usikker tilhørighet',uns,null,'Har «indremisjon» i navnet. Trolig en tidligere indremisjonsforening, nå Normisjon, men ikke bekreftet.')};
+  const org=(o,label,regLabel)=>{
+    const L=V.filter(u=>u.orgs.includes(o)),isImf=o==='ImF';
+    const nat=L.filter(u=>u.type==='Nasjonalt');
+    const OO=ORGS.find(x=>x.k===o)||{};const regs=(o==='Andre'||OO.byK?[...new Set(U.filter(u=>u.orgs.includes(o)&&u.krets&&u.type!=='Nasjonalt').map(u=>u.krets))]:[...new Set(U.filter(u=>u.orgs.includes(o)&&['Krets','Region'].includes(u.type)).map(u=>u.krets))]).sort((a,b)=>a.localeCompare(b,'nb'));
+    const regHtml=regs.map(r=>{const R=L.filter(u=>u.krets===r&&u.type!=='Nasjonalt');return grp(o+':'+r,r,R,unitTree(o+':'+r,R,isImf))}).join('');
+    const sk=L.filter(u=>u.type==='Skole');
+    const skt=[...new Set(sk.map(u=>u.skoletype||'Annen'))].sort();
+    const rest=L.filter(u=>!regs.includes(u.krets)&&!['Nasjonalt','Skole'].includes(u.type));
+    const st=STAT[o];
+    return grp(o,label,L,(st?`<div class="tn2">Egne tall: ${esc(st.tekst)}.</div>`:'')+
+      grp(o+':nat','Nasjonalt ledd',nat)+
+      grp(o+':reg',regLabel,L.filter(u=>regs.includes(u.krets)&&u.type!=='Nasjonalt'),regHtml)+
+      grp(o+':sk','Alle skoler (hel- og deleide)',sk,skt.map(t=>grp(o+':st:'+t,t,sk.filter(u=>(u.skoletype||'Annen')===t))).join(''))+
+      grp(o+':rest',o==='Ungdom i Oppdrag'?'Annet':'Uten krets eller region',rest,unitTree(o+':rest',rest,false)));
+  };
+  el.innerHTML=MAINO.map(o=>org(o.k,o.full,o.reg)).join('');
+}
+document.getElementById('tree').addEventListener('click',e=>{
+  const b=e.target.closest('.leaf');if(b){pick(b.dataset.id,true);return}
+  const s=e.target.closest('summary');if(s){const L=GROUPS[s.dataset.g]||[];if(L.length&&L.length<500)setTimeout(()=>zoomTo(L),0)}
+});
+
+/* ---------- detaljer ---------- */
+function pick(id,zoomIt){sel=id;const u=U.find(x=>x.id===id);if(!u)return;paint();tree();
+  if(zoomIt)zoomTo([u]);
+  const link=v=>{const h=String(v);return/^https?:\/\//.test(h)?h:'https://'+h};
+  const rows=[['Type',u.skoletype?`Skole · ${u.skoletype}`:u.type],...(u.alias?[['Også kjent som',u.alias.join(' · ')]]:[]),...(u.underenhet?[['Drives av',title(u.driver_navn)+' (regnskapet føres samlet i selskapet)']]:[]),...(u.skoleselskap?[['Driver',u.driver_av.join(' og ')]]:[]),['Organisasjon',u.orgs.map(k=>k==='Misjon og bistand'?'Misjon, bistand og diakoni':k).join(' + ')],['Krets / region',u.krets?(u.krets+(u.tilordning==='bekreftet'?' (bekreftet)':u.tilordning==='usikker'?' (usikker)':' (antatt ut fra kommune)')):'Ikke fastsatt'],
+    ['Bedehus',u.bedehus&&u.bedehus!==u.navn?u.bedehus:null],['Adresse',[u.adresse,[u.postnr,u.poststed].filter(Boolean).join(' ')].filter(Boolean).join(', ')],['Kommune',u.kommune],['Org.nr.',u.org||'Ikke eget organisasjonsnummer'],['Stiftet',u.stiftet],['Ansatte',u.ansatte],['Næring',u.naering],['Nettside',u.hjemmeside]].filter(r=>r[1]!=null&&r[1]!=='');
+  const own=u.eiere?`<h3 style="font-size:17px;margin-top:18px">Eiere</h3><ul class="own">${u.eiere.map(e=>`<li><b>${esc(e.navn)}</b>${e.niva!=='sentralt'?` · ${esc(e.niva)}${e.parents.length?' i '+esc(e.parents.join(' og ')):''}`:''}${e.bekreftet?'':' · <span class="small">bare organisasjonen er bekreftet, ikke hvilket ledd</span>'} · <a href="${esc(e.kilde)}" target="_blank" rel="noopener">kilde</a></li>`).join('')}</ul>`:'';
+  document.getElementById('dInfo').innerHTML=`<h2>${esc(u.vis)}</h2>${u.orgs.map(o=>`<span class="badge" style="background:${orgCol(o)}">${esc(o)}</span>`).join('')}<span class="badge" style="background:var(--ink);color:var(--bg)">${esc(u.type)}</span>
+   <dl class="dl">${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${a==='Nettside'?`<a href="${esc(link(b))}" target="_blank" rel="noopener">${esc(b)}</a>`:esc(b)}</dd>`).join('')}</dl>${own}
+   ${u.merknad?`<p class="small" style="font-size:14px">${esc(u.merknad)}</p>`:''}${u.kff?`<p class="small" style="font-size:14px"><b>Kristne Friskolers Forbund:</b> ${esc(u.kff)}</p>`:''}
+   <p class="small">${u.org?`<a href="https://virksomhet.brreg.no/nb/oppslag/enheter/${esc(u.org)}" target="_blank" rel="noopener">Se enheten i Brønnøysundregistrene</a>`:''}${u.kilde?` · <a href="${esc(u.kilde)}" target="_blank" rel="noopener">Kretsens liste</a>`:''}${u.nomap?' · Mangler adresse og vises ikke i kartet':''}${u.geo&&!/^adresse/.test(u.geo)?` · Plassert etter ${esc(u.geo)}`:''}</p>`;
+  const r=u.regnskap||{},ys=Object.keys(r).sort();
+  document.getElementById('dRegn').innerHTML=ys.length?`<h3 style="font-size:20px;margin-bottom:10px">Regnskap (kr)</h3><div class="scroll"><table class="regn"><thead><tr><th></th>${ys.map(y=>`<th>${esc(y)}</th>`).join('')}</tr></thead><tbody>
+    ${[['Driftsinntekter','inntekter'],['Årsresultat','resultat'],['Sum eiendeler','eiendeler'],['Egenkapital','egenkapital']].map(([l,k])=>`<tr><td>${l}</td>${ys.map(y=>`<td class="num">${r[y][k]==null?'–':esc(nf.format(Math.round(r[y][k])))}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div><p class="small">Kilde: Regnskapsregisteret.</p>`
+   :`<h3 style="font-size:20px;margin-bottom:10px">Regnskap</h3><p class="small" style="font-size:15px">${u.utenorg?'Enheten har ikke eget organisasjonsnummer i Brønnøysund.':'Enheten leverer ikke regnskap til Regnskapsregisteret.'} Det gjelder de fleste foreninger og bedehus.</p>`;
+  if(!zoomIt)document.getElementById('enhet').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ---------- eiertråder ---------- */
+function threads(T){
+  T=T||{type:'Skole',f:'eiere',bar:'tbar',svg:'tsvg',fig:'tfig',ic:'skole',one:'Skole',many:'skoler',Many:'Skoler',mid:'Krets, region eller stiftelse'};
+  const S=U.filter(u=>u.type===T.type&&u[T.f]).map(u=>Object.assign(Object.create(u),{eiere:u[T.f]}));
+  const MAIN=MAINO.map(o=>o.k);
+  const modes=[...(T.type==='Skole'?[['multi','Skoler med flere eiere']]:[]),...MAINO.filter(o=>U.some(u=>u.type===T.type&&u.orgs.includes(o.k))).map(o=>[o.k,o.l]),['all','Alle '+T.many]];
+  let mode=T.type==='Skole'?'multi':'all',lev='Alle';
+  const levEl=T.type==='Skole'?document.getElementById('tlev'):null;
+  if(levEl){const LV=['Alle',...STYP.map(x=>x[0]).filter(t=>U.some(u=>u.type==='Skole'&&u.eiere&&u.skoletype===t))];
+    levEl.innerHTML='<span class="small" style="align-self:center;margin-right:4px">Skoletype:</span>'+LV.map(l=>`<button class="chip" data-l="${esc(l)}" aria-pressed="${l===lev}">${esc(l==='Alle'?'Alle skoletyper':l)} <span class="small">${l==='Alle'?S.length:S.filter(u=>u.skoletype===l).length}</span></button>`).join('');
+    levEl.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;lev=b.dataset.l;levEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.l===lev));draw()};}
+  const bar=document.getElementById(T.bar);
+  bar.innerHTML=modes.map(([k,l])=>`<button class="chip" data-m="${k}" aria-pressed="${k===mode}">${esc(l)}</button>`).join('');
+  bar.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mode=b.dataset.m;bar.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===mode));draw()};
+  const svgE=document.getElementById(T.svg),fig=document.getElementById(T.fig);
+  const short=n=>{n=n.replace(/^Foreningen |^Stiftelsen /,'').replace(/ (AS|SA|STI)$/,'');return n.length>40?n.slice(0,38)+'…':n};
+  const draw=()=>{
+    const multi=u=>new Set(u.eiere.flatMap(e=>e.parents.length?e.parents:[e.navn])).size>1;
+    const list=S.filter(u=>(mode==='all'||(mode==='multi'?multi(u):u.orgs.includes(mode)))&&(lev==='Alle'||u.skoletype===lev));
+    const key=u=>u.orgs.join('+')+'|'+(u.eiere.find(e=>e.niva!=='sentralt')?.navn||'');
+    list.sort((a,b)=>key(a).localeCompare(key(b),'nb')||a.vis.localeCompare(b.vis,'nb'));
+    const Wd=Math.max(820,fig.clientWidth),rowH=24,top=26;
+    const X0=Wd*.17,X1=Wd*.44,X2=Wd*.62;
+    const sy={};list.forEach((u,i)=>sy[u.id]=top+i*rowH+rowH/2);
+    const mids={},orgs={};
+    list.forEach(u=>u.eiere.forEach(e=>{
+      if(e.niva==='sentralt'){(orgs[e.navn]=orgs[e.navn]||[]).push(sy[u.id])}
+      else{const m=(mids[e.navn]=mids[e.navn]||{ys:[],parents:e.parents,schools:[]});m.ys.push(sy[u.id]);m.schools.push(u.id)}
+    }));
+    const spread=(obj,gap,get)=>{const arr=Object.keys(obj).map(k=>({k,y:d3.mean(get(obj[k]))})).sort((a,b)=>a.y-b.y);for(let i=1;i<arr.length;i++)if(arr[i].y-arr[i-1].y<gap)arr[i].y=arr[i-1].y+gap;return Object.fromEntries(arr.map(a=>[a.k,a.y]))};
+    const my=spread(mids,34,m=>m.ys);
+    Object.entries(mids).forEach(([k,m])=>m.parents.forEach(p=>(orgs[p]=orgs[p]||[]).push(my[k])));
+    const oy=spread(orgs,40,v=>v);
+    const Hs=Math.max(top+list.length*rowH+20,d3.max(Object.values(oy).concat([0]))+40,d3.max(Object.values(my).concat([0]))+30);
+    const cur=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2;return`M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`};
+    const L=[];
+    list.forEach(u=>u.eiere.forEach(e=>{
+      if(e.niva==='sentralt')L.push({d:cur(X0,oy[e.navn],X2,sy[u.id]),c:orgCol(e.navn),unc:!e.bekreftet,keys:[u.id,e.navn]});
+      else L.push({d:cur(X1,my[e.navn],X2,sy[u.id]),c:orgCol(e.parents[0]),unc:!e.bekreftet,keys:[u.id,e.navn,...e.parents]});
+    }));
+    Object.entries(mids).forEach(([k,m])=>m.parents.forEach(p=>L.push({d:cur(X0,oy[p],X1,my[k]),c:orgCol(p),unc:false,keys:[k,p,...m.schools]})));
+    svgE.setAttribute('viewBox',`0 0 ${Wd} ${Hs}`);svgE.setAttribute('height',Hs);
+    const sc=u=>u.orgs.length>1?'var(--fel)':orgCol(u.orgs[0]);
+    svgE.innerHTML=`<g>${L.map(l=>`<path class="tl${l.unc?' unc':''}" stroke="${l.c}" data-k="${esc(l.keys.join('|'))}" d="${l.d}"/>`).join('')}</g>
+     <g>${Object.entries(my).map(([k,y])=>`<g class="tg" data-k="${esc(k)}"><circle cx="${X1}" cy="${y}" r="7" fill="${orgCol(mids[k].parents[0])}" stroke="var(--panel)" stroke-width="2"/><text x="${X1}" y="${y-12}" text-anchor="middle" font-weight="700">${esc(k)}</text></g>`).join('')}</g>
+     <g>${list.map(u=>`<g class="tg" data-k="${esc(u.id)}" data-u="${esc(u.id)}"><g transform="translate(${X2},${sy[u.id]})"><circle r="9" fill="${sc(u)}"/><path d="${IC[T.ic]}" transform="translate(-5.6 -5.6) scale(.47)" fill="#fff"/></g><text x="${X2+16}" y="${sy[u.id]+4.5}">${esc(short(u.vis))}</text></g>`).join('')}</g>
+     <g>${Object.entries(oy).map(([k,y])=>{const main=MAIN.includes(k);return`<g class="tg" data-k="${esc(k)}"><circle cx="${X0}" cy="${y}" r="${main?15:8}" fill="${orgCol(k)}"/><text x="${X0-(main?22:14)}" y="${y+5}" text-anchor="end" font-weight="${main?900:500}" font-size="${main?15:13}">${esc(main?((ORGS.find(x=>x.k===k)||{}).l||k):k)}</text></g>`}).join('')}</g>
+     <text x="${X0}" y="14" text-anchor="middle" font-size="12" fill="var(--mute)">Organisasjon</text><text x="${X1}" y="14" text-anchor="middle" font-size="12" fill="var(--mute)">${T.mid}</text><text x="${X2}" y="14" font-size="12" fill="var(--mute)">${T.one}</text>`;
+  };
+  draw(); new ResizeObserver(()=>draw()).observe(fig);
+  const hl=k=>{const ps=[...svgE.querySelectorAll('.tl')];const on=new Set();ps.forEach(p=>{const ks=p.dataset.k.split('|');const h=!!k&&ks.includes(k);p.classList.toggle('hi',h);if(h)ks.forEach(x=>on.add(x))});
+    svgE.querySelectorAll('.tg').forEach(n=>n.classList.toggle('fade',!!k&&!on.has(n.dataset.k)&&n.dataset.k!==k))};
+  svgE.addEventListener('mouseover',e=>{const n=e.target.closest('.tg');if(n)hl(n.dataset.k)});
+  svgE.addEventListener('mouseleave',()=>hl(null));
+  svgE.addEventListener('click',e=>{const n=e.target.closest('.tg');if(n&&n.dataset.u){document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>pick(n.dataset.u,true),350)}else if(n)hl(n.dataset.k)});
+}
+
+/* ---------- økonomi ---------- */
+const STYP=[['Grunnskole','#2f7dd1'],['Ungdomsskole','#7fb3ea'],['Videregående','#e07a1f'],['Grunnskole og vgs','#b8892e'],['Bibelskole','#7c3aed'],['Folkehøgskole','#c2185b'],['Høyere utdanning','#16121F']];
+let TM='eier';
+let TMET='inntekter',TSEL=null,THID=new Set();
+function trendSeries(){
+  const sumM=(f,y)=>U.filter(f).reduce((s,u)=>s+((u.regnskap||{})[y]?.[TMET]||0),0);
+  let S;
+  if(TM==='type') S=STYP.map(([t,c])=>({k:'t:'+t,l:t==='Grunnskole og vgs'?'Grunnskole og vgs i samme selskap':t,c,g:u=>isSk(u)&&u.skoletype===t}));
+  else S=[{k:'Felles',l:'Flere eiere',g:G.Felles,c:'var(--fel)'},...MAINO.map(o=>({k:o.k,l:o.l,g:G[o.k],c:o.c})),{k:'nla',l:'NLA Høgskolen (sju eiere)',g:G.nla,c:'var(--grey)',dash:true}];
+  return S.map(s=>({...s,n:U.filter(s.g).length,f:u=>s.g(u)&&full(u)})).filter(s=>s.n&&U.some(s.f)).map(s=>({...s,v:YRS.map(y=>sumM(s.f,y))}));
+}
+function trend(){
+  let S;const NAV={inntekter:'Driftsinntekter',resultat:'Resultat',egenkapital:'Egenkapital',eiendeler:'Eiendeler'};
+  const el=document.getElementById('line'),fig=document.getElementById('lineFig'),tip=document.getElementById('ectip');
+  const setC=(id,v)=>document.querySelectorAll(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===v));
+  document.getElementById('trendMode').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;TM=b.dataset.m;TSEL=null;THID.clear();setC('#trendMode',TM);draw();tbl()};
+  document.getElementById('trendMet').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;TMET=b.dataset.m;setC('#trendMet',TMET);draw()};
+  const fm=v=>(v<0?'−':'')+nf.format(Math.round(Math.abs(v)/1e6));
+  const draw=()=>{S=trendSeries();const V=S.filter(s=>!THID.has(s.k));
+    document.getElementById('lineLegend').innerHTML=`<div class="small" style="padding:0 8px 4px">${NAV[TMET]} 2025, mill. kr · endring fra 2023${TMET==='resultat'?' i mill. kr':''}</div>`+S.map(s=>{const d=s.v[2]-s.v[0];const c=TMET==='resultat'?null:(s.v[0]>0?pct(s.v[0],s.v[2]):null);const dTxt=TMET==='resultat'?` · ${d>=0?'+':'−'}${nf.format(Math.round(Math.abs(d)/1e6))}`:'';return`<button data-k="${esc(s.k)}" class="${TSEL===s.k?'on':''} ${THID.has(s.k)?'off':''}" title="Klikk for å vise skolene i tabellen"><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="${s.c}"/></svg><span>${esc(s.l)} <span class="small">${s.n} ${s.n===1?'skole':'skoler'}</span></span><span class="v">${fm(s.v[2])}${dTxt}${c!=null&&isFinite(c)?` · ${c>=0?'+':''}${c} %`:''}</span></button>`}).join('')+`<div class="small" style="padding:6px 8px">Klikk igjen for å vise alle.</div>`;
+    document.getElementById('trendNote').textContent='Summene gjelder skolene med regnskap alle tre årene, slik at årene kan sammenlignes. Skoler uten eget organisasjonsnummer, som DTS-skolene, har ikke eget regnskap. '+(TM==='eier'?'«Flere eiere» er skoler som eies av mer enn én organisasjon. NLA Høgskolen har sju eiere og vises for seg.':'NLA Høgskolen er med under høyere utdanning. Tryggheim, Kristelig Gymnasium, Val og Nordborg fører ett regnskap for både grunnskole og vgs, og vises derfor som egen gruppe i økonomien.');
+    const W=fig.clientWidth,H=fig.clientHeight,m={l:54,r:120,t:22,b:30};
+    const lo=Math.min(0,d3.min(V,s=>d3.min(s.v))||0),hi=d3.max(V,s=>d3.max(s.v))||1;
+    const x=d3.scalePoint(YRS,[m.l,W-m.r]).padding(.15),y=d3.scaleLinear([lo*1.1,hi*1.08],[H-m.b,m.t]).nice();
+    const ln=d3.line((d,i)=>x(YRS[i]),d=>y(d));
+    // end labels without overlap
+    const ends=V.map(s=>({s,y:y(s.v[2])})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+    el.innerHTML=`${y.ticks(5).map(t=>`<g><line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===0?'stroke-width="1.5"':''}/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${nf.format(t/1e6)}</text></g>`).join('')}
+      ${YRS.map(t=>`<text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mute)">${t}</text>`).join('')}
+      <text x="${m.l-8}" y="${m.t-8}" font-size="12" fill="var(--mute)" text-anchor="end">mill. kr</text>
+      <line id="ecx" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>
+      ${V.map(s=>`<g class="sr${TSEL===s.k?' hi':''}" data-k="${esc(s.k)}" style="cursor:pointer"><path d="${ln(s.v)}" fill="none" stroke="transparent" stroke-width="14"/><path d="${ln(s.v)}" fill="none" stroke="${s.c}" stroke-width="${TSEL===s.k?4.5:3}" ${s.dash?'stroke-dasharray="6 5"':''}/>${s.v.map((v,i)=>`<circle cx="${x(YRS[i])}" cy="${y(v)}" r="4.5" fill="${s.c}"/>`).join('')}</g>`).join('')}
+      ${ends.map(e=>`<text class="sr${TSEL===e.s.k?' hi':''}" data-k="${esc(e.s.k)}" x="${W-m.r+10}" y="${e.y+4}" font-size="12" fill="var(--ink)">${esc(e.s.l.length>16?e.s.l.slice(0,15)+'…':e.s.l)}</text>`).join('')}`;
+    el.classList.toggle('hov',!!TSEL);
+    el.onmousemove=ev=>{const r=fig.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+      const i=YRS.map((t,j)=>[Math.abs(x(t)-px),j]).sort((a,b)=>a[0]-b[0])[0][1];const yr=YRS[i];
+      const g=ev.target.closest('.sr');const k=g?.dataset.k;el.classList.toggle('hov',!!(k||TSEL));el.querySelectorAll('.sr').forEach(n=>n.classList.toggle('hi',n.dataset.k===(k||TSEL)));
+      const ex=el.querySelector('#ecx');ex.setAttribute('x1',x(yr));ex.setAttribute('x2',x(yr));ex.setAttribute('visibility','visible');
+      const R=[...V].sort((a,b)=>b.v[i]-a.v[i]);
+      tip.innerHTML=`<b>${NAV[TMET]} ${yr}</b><table>${R.map(s=>`<tr style="${k&&s.k!==k?'opacity:.45':''}${s.k===k?';font-weight:700':''}"><td><svg width="10" height="10"><circle cx="5" cy="5" r="5" fill="${s.c}"/></svg> ${esc(s.l)}</td><td>${fm(s.v[i])} mill.</td></tr>`).join('')}</table>`;
+      tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,x(yr)+(x(yr)>W/2?-tw-14:14)),W-tw)+'px';tip.style.top=Math.max(0,Math.min(py-30,H-tip.offsetHeight))+'px'};
+    el.onmouseleave=()=>{tip.hidden=true;el.querySelector('#ecx')?.setAttribute('visibility','hidden');el.classList.toggle('hov',!!TSEL);el.querySelectorAll('.sr').forEach(n=>n.classList.toggle('hi',n.dataset.k===TSEL))};
+    el.onclick=ev=>{const g=ev.target.closest('.sr');if(g)selS(g.dataset.k)};
+  };
+  const selS=k=>{TSEL=TSEL===k?null:k;draw();tbl();document.getElementById('sktTitle').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  document.getElementById('lineLegend').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)selS(b.dataset.k)};
+  new ResizeObserver(draw).observe(fig);
+  // tabell
+  let SK='i25',ASC=false,LV='Alle';
+  const lst=(u,f)=>{const r=u.regnskap||{};const y=['2025','2024'].find(y=>r[y]&&r[y][f]!=null);return y?r[y][f]:null};
+  const eier=u=>u.org==='995189186'?'NLA (sju eiere)':u.orgs.map(k=>(ORGS.find(o=>o.k===k)||{}).l||k).join(' + ');
+  const row=u=>{const r=u.regnskap||{};const i23=r['2023']?.inntekter,i25=r['2025']?.inntekter??lst(u,'inntekter'),res=lst(u,'resultat'),ek=lst(u,'egenkapital'),ei=lst(u,'eiendeler');const el=u.skoleselskap?U.filter(x=>x.driver===u.org).reduce((t,x)=>t+(x.elevtall?.n||0),0)||null:u.elevtall?.n;
+    return{u,navn:u.vis_navn||u.vis,type:u.skoletype||'',eier:eier(u),elev:el??null,i23:i23??null,i25:i25??null,ch:i23&&i25?pct(i23,i25):null,res,marg:res!=null&&i25?Math.round(res/i25*1000)/10:null,ek,gj:ei!=null&&ek!=null?Math.max(0,ei-ek):null,ipe:el&&i25?Math.round(i25/el/1000):null,ans:u.ansatte??null}};
+  const tbl=()=>{const s=S||trendSeries();const sel=s.find(x=>x.k===TSEL);
+    let R=U.filter(u=>isSk(u)&&(!sel||sel.g(u))).map(row);
+    const lv=['Alle',...STYP.map(x=>x[0]).filter(t=>R.some(r=>r.type===t))];if(!lv.includes(LV))LV='Alle';
+    document.getElementById('sktFilt').innerHTML=lv.map(l=>`<button class="chip" data-l="${esc(l)}" aria-pressed="${l===LV}">${esc(l==='Alle'?'Alle skoletyper':l)} <span class="small">${l==='Alle'?R.length:R.filter(r=>r.type===l).length}</span></button>`).join('')+(sel?`<button class="chip" data-x="1">✕ Vis alle eiere</button>`:'');
+    R=R.filter(r=>LV==='Alle'||r.type===LV);
+    R.sort((a,b)=>{const x=a[SK],y=b[SK];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;const c=typeof x==='string'?x.localeCompare(y,'nb'):x-y;return ASC?c:-c});
+    document.getElementById('sktTitle').textContent=(sel?sel.l+': ':'Alle ')+`skolene${LV!=='Alle'?' – '+LV.toLowerCase():''} (${R.length})`;
+    const mm=v=>v==null?'–':mill(v);const cl=v=>v>0?'up':v<0?'down':'';
+    document.querySelector('#topt tbody').innerHTML=R.map(r=>`<tr data-id="${esc(r.u.id)}"><td>${ico('Skole',oCol(r.u),18)}<span>${esc(r.navn)}</span>${r.u.skoleselskap?`<br><span class="small">driver ${esc(r.u.driver_av.join(' og '))}</span>`:r.u.underenhet?`<br><span class="small">regnskap: se ${esc(title(r.u.driver_navn))}</span>`:''}</td><td>${esc(r.type)}</td><td>${esc(r.eier)}</td><td class="num">${r.elev!=null?nf.format(r.elev):'–'}</td><td class="num">${mm(r.i23)}</td><td class="num">${mm(r.i25)}</td><td class="num ${cl(r.ch)}">${r.ch==null?'–':(r.ch>0?'+':'')+r.ch+' %'}</td><td class="num ${cl(r.res)}">${mm(r.res)}</td><td class="num ${cl(r.marg)}">${r.marg==null?'–':String(r.marg).replace('.',',')+' %'}</td><td class="num ${r.ek<0?'down':''}">${mm(r.ek)}</td><td class="num">${mm(r.gj)}</td><td class="num">${r.ipe!=null?nf.format(r.ipe)+' k':'–'}</td><td class="num">${r.ans!=null?nf.format(r.ans):'–'}</td></tr>`).join('');
+    document.querySelectorAll('#topt th[data-s]').forEach(th=>{th.classList.toggle('so',th.dataset.s===SK);th.classList.toggle('asc',th.dataset.s===SK&&ASC)})};
+  document.getElementById('sktFilt').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.x){TSEL=null;draw()}else LV=b.dataset.l;tbl()};
+  document.querySelector('#topt thead').onclick=e=>{const th=e.target.closest('th[data-s]');if(!th)return;if(SK===th.dataset.s)ASC=!ASC;else{SK=th.dataset.s;ASC=['navn','type','eier'].includes(SK)}tbl()};
+  draw();tbl();
+  document.querySelector('#topt tbody').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>pick(tr.dataset.id,true),350)};
+}
+function lesere(){
+  const row=(u,mid)=>{const r=u.regnskap||{};const a=r['2023']?.inntekter,b=r['2025']?.inntekter;const ch=a&&b?pct(a,b):null;return`<tr data-id="${esc(u.id)}"><td>${ico(u.type,oCol(u),18)}<span>${esc(u.vis_navn||u.vis)}</span></td><td class="num">${mid}</td><td class="num">${b?mill(b)+' mill.':'–'}</td><td class="num ${ch>0?'up':ch<0?'down':''}">${ch==null?'–':(ch>0?'+':'')+ch+' %'}</td></tr>`};
+  const go=id=>{document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>pick(id,true),350)};
+  const Md=U.filter(u=>u.orgs[0]==='Kristne medier').sort((a,b)=>lastInc(b)-lastInc(a));
+  const lst=(u,f)=>{const r=u.regnskap||{};const y=['2025','2024'].find(y=>r[y]&&r[y][f]!=null);return y?r[y][f]:null};
+  const mrow=u=>{const r=u.regnskap||{};const a=r['2023']?.inntekter,b=r['2025']?.inntekter;const ch=a&&b?pct(a,b):null;const ek=lst(u,'egenkapital'),ei=lst(u,'eiendeler');const gj=ei!=null&&ek!=null?Math.max(0,ei-ek):null;
+    return`<tr data-id="${esc(u.id)}"><td>${ico(u.type,oCol(u),18)}<span>${esc(u.vis_navn||u.vis)}</span></td><td class="num">${esc(u.krets||'')}</td><td class="num">${b?mill(b)+' mill.':'–'}</td><td class="num ${ek<0?'down':''}">${ek!=null?mill(ek)+' mill.':'–'}</td><td class="num">${gj!=null?mill(gj)+' mill.':'–'}</td><td class="num ${ch>0?'up':ch<0?'down':''}">${ch==null?'–':(ch>0?'+':'')+ch+' %'}</td></tr>`};
+  document.querySelector('#medT tbody').innerHTML=Md.map(mrow).join('');
+  medEiere(Md);
+  const FORM={FLI:'Forening',STI:'Stiftelse',AS:'Aksjeselskap'};const form=u=>u.utenorg||!u.org?'Uten org.nr.':(FORM[u.orgform]||'Annen');
+  const MB=U.filter(u=>u.orgs[0]==='Misjon og bistand').sort((a,b)=>(b.type==='Nasjonalt')-(a.type==='Nasjonalt')||lastInc(b)-lastInc(a));
+  const forms=['Alle',...['Forening','Stiftelse','Aksjeselskap','Annen','Uten org.nr.'].filter(f=>MB.some(u=>form(u)===f))];let fm='Alle';
+  const mbRow=u=>{const r=u.regnskap||{};const a=r['2023']?.inntekter,b=r['2025']?.inntekter;const ch=a&&b?pct(a,b):null;return`<tr data-id="${esc(u.id)}"><td>${ico(u.type,oCol(u),18)}<span>${esc(u.vis_navn||u.vis)}</span></td><td>${form(u)}</td><td class="num mcol" title="${esc(u.medlemmer?u.medlemmer.tekst+' – '+u.medlemmer.kilde:'')}">${u.medlemmer?nf.format(u.medlemmer.n):(form(u)==='Forening'?'ikke oppgitt':'')}</td><td class="num">${b?mill(b)+' mill.':'–'}</td><td class="num ${ch>0?'up':ch<0?'down':''}">${ch==null?'–':(ch>0?'+':'')+ch+' %'}</td></tr>`};
+  const open=new Set();
+  const grpRow=(k,L)=>{const hq=L.find(u=>u.type==='Nasjonalt')||L[0];let a=0,b=0,b0=0;L.forEach(u=>{const r=u.regnskap||{};const x=r['2025']?.inntekter;if(x)b0+=x;if(x&&r['2023']?.inntekter){a+=r['2023'].inntekter;b+=x}});const ch=a&&b?pct(a,b):null;const on=open.has(k);
+    return`<tr class="grp" data-g="${esc(k)}" aria-expanded="${on}" title="Klikk for å vise lokalt arbeid og selskaper"><td><span class="tog">▶</span>${ico(hq.type,oCol(hq),18)}<span>${esc(k)}</span> <span class="small">${L.length} enheter</span></td><td>${form(hq)}</td><td class="num mcol">${hq.medlemmer?nf.format(hq.medlemmer.n):''}</td><td class="num" title="Samlet for enhetene som leverer regnskap">${b0?mill(b0)+' mill.':'–'}</td><td class="num ${ch>0?'up':ch<0?'down':''}">${ch==null?'–':(ch>0?'+':'')+ch+' %'}</td></tr>`+
+      L.map(u=>mbRow(u).replace('<tr ',`<tr class="sub" data-p="${esc(k)}" ${on?'':'hidden'} `)).join('')};
+  const mbDraw=()=>{document.getElementById('mbT').classList.toggle('nomed',!['Alle','Forening'].includes(fm));
+    const F=MB.filter(u=>fm==='Alle'||form(u)===fm);const cnt={};F.forEach(u=>{if(u.krets)cnt[u.krets]=(cnt[u.krets]||0)+1});const done=new Set();
+    document.querySelector('#mbT tbody').innerHTML=F.map(u=>{const k=u.krets;if(k&&cnt[k]>=3){if(done.has(k))return'';done.add(k);return grpRow(k,F.filter(x=>x.krets===k))}return mbRow(u)}).join('');
+    document.querySelectorAll('#mbMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===fm))};
+  document.getElementById('mbMode').innerHTML=forms.map(f=>`<button class="chip" data-m="${esc(f)}" aria-pressed="${f==='Alle'}">${esc(f)} <span class="small">${f==='Alle'?MB.length:MB.filter(u=>form(u)===f).length}</span></button>`).join('');
+  document.getElementById('mbMode').onclick=e=>{const b=e.target.closest('.chip');if(b){fm=b.dataset.m;mbDraw()}};mbDraw();
+  ['#medT','#mbT'].forEach(t=>document.querySelector(t+' tbody').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;
+    if(tr.dataset.g){const k=tr.dataset.g,on=!open.has(k);on?open.add(k):open.delete(k);tr.setAttribute('aria-expanded',on);document.querySelectorAll('#mbT tr.sub').forEach(r=>{if(r.dataset.p===k)r.hidden=!on});return}
+    go(tr.dataset.id)});
+  pies();
+}
+const NOTOWN=new Set(['Misjon og bistand','Leir- og kurssteder','Kristne medier','Fellesorganer og interesse','Andre','Frittstående karismatiske','Andre lutherske organisasjoner']);
+const OK=new Set(ORGS.map(o=>o.k));
+const shareMap=u=>{if(u.orgs.length<2)return{[u.orgs[0]]:1};const E=u.eiere||[];const m={};
+  if(E.length){const w=1/E.length;E.forEach(e=>{let ks=(e.parents||[]).filter(p=>OK.has(p));if(!ks.length&&OK.has(e.navn))ks=[e.navn];ks.forEach(k=>m[k]=(m[k]||0)+w/ks.length)});}
+  else u.orgs.forEach(k=>m[k]=1/u.orgs.length);return m};
+function pies(){
+  const last=(u,f)=>{const r=u.regnskap||{};const y=['2025','2024'].find(y=>r[y]&&r[y][f]!=null);return y?r[y][f]:0};
+  const draw=(el,f)=>{
+    const by={};U.forEach(u=>{const v=f==='gjeld'?Math.max(0,last(u,'eiendeler')-last(u,'egenkapital')):last(u,f);if(!v)return;Object.entries(shareMap(u)).forEach(([k,fr])=>{if(!NOTOWN.has(k))by[k]=(by[k]||0)+v*fr})});
+    let E=Object.entries(by).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+    const top=E.slice(0,9),rest=E.slice(9).reduce((s,x)=>s+x[1],0);if(rest>0)top.push(['__rest',rest]);
+    const tot=top.reduce((s,x)=>s+x[1],0);
+    const col=k=>k==='__rest'?'var(--grey)':orgCol(k),lab=k=>k==='__rest'?'Øvrige organisasjoner':k==='Felles'?'Eid av flere organisasjoner':((ORGS.find(o=>o.k===k)||{}).l||k);
+    const arcs=d3.pie().sort(null).value(d=>d[1])(top),ar=d3.arc().innerRadius(58).outerRadius(98);
+    el.innerHTML=`<svg viewBox="-100 -100 200 200" role="img" aria-label="Fordeling av ${f}">${arcs.map(a=>`<path d="${ar(a)}" data-k="${esc(a.data[0])}" data-f="${f}" fill="${col(a.data[0])}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(lab(a.data[0]))}: ${mill(a.data[1])} mill. kr (${Math.round(a.data[1]/tot*100)} %)</title></path>`).join('')}<text text-anchor="middle" y="-4" font-size="17" font-weight="700" fill="var(--ink)">${nf.format(Math.round(tot/1e6))}</text><text text-anchor="middle" y="14" font-size="10.5" fill="var(--mute)">mill. kr</text></svg>
+      <ul>${top.map(([k,v])=>`<li data-k="${esc(k)}" data-f="${f}"><i style="background:${col(k)}"></i><span>${esc(lab(k))}</span><b>${Math.round(v/tot*100)} %</b><span class="m">${nf.format(Math.round(v/1e6))} mill.</span></li>`).join('')}</ul>`};
+  const val=(u,f)=>f==='gjeld'?Math.max(0,last(u,'eiendeler')-last(u,'egenkapital')):last(u,f);
+  const NAV={egenkapital:'Egenkapital',eiendeler:'Eiendeler',gjeld:'Gjeld'};
+  const det=document.getElementById('pieDet');
+  const show=(k,f)=>{
+    let rows,title;
+    if(k==='__rest'){const by={};U.forEach(u=>{const v=val(u,f);if(!v)return;Object.entries(shareMap(u)).forEach(([o,fr])=>{if(!NOTOWN.has(o))by[o]=(by[o]||0)+v*fr})});const E=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(9);
+      title=`Øvrige organisasjoner – ${NAV[f].toLowerCase()}`;det.innerHTML=`<h3>${esc(title)}</h3><table class="topt"><thead><tr><th>Organisasjon</th><th>${NAV[f]}</th></tr></thead><tbody>${E.map(([o,v])=>`<tr data-k="${esc(o)}"><td><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="${orgCol(o)}"/></svg><span>${esc((ORGS.find(x=>x.k===o)||{}).l||o)}</span></td><td class="num">${mill(v)} mill.</td></tr>`).join('')}</tbody></table>`;
+      det.querySelectorAll('tr[data-k]').forEach(tr=>tr.onclick=()=>show(tr.dataset.k,f));det.hidden=false;return}
+    const fr=u=>shareMap(u)[k]||0;const L=U.filter(u=>fr(u)>0&&val(u,f)>0).sort((a,b)=>val(b,f)*fr(b)-val(a,f)*fr(a));const tot=L.reduce((s,u)=>s+val(u,f)*fr(u),0);const nDelt=L.filter(u=>fr(u)<1).length;const pc=x=>(Math.round(x*1000)/10).toLocaleString('nb-NO')+' %';
+    const lab=k==='Felles'?'Eid av flere organisasjoner':((ORGS.find(o=>o.k===k)||{}).full||k);
+    det.innerHTML=`<div class="pdh"><h3>${esc(lab)} – ${NAV[f].toLowerCase()}: ${nf.format(Math.round(tot/1e6))} mill. kr</h3><div class="chips">${Object.keys(NAV).map(x=>`<button class="chip" data-f="${x}" aria-pressed="${x===f}">${NAV[x]}</button>`).join('')}<button class="chip" data-x="1">Lukk</button></div></div>
+      <p class="small">${L.length} enheter med regnskap${nDelt?`, hvorav ${nDelt} med delt eierskap. For disse er bare organisasjonens andel tatt med i summen. Andelen er fordelt likt mellom eierne som er oppgitt, fordi de faktiske eierandelene som regel ikke er kjent`:''}. Beløpene i tabellen er enhetens hele regnskap. Klikk en rad for å vise enheten i kartet.</p>
+      <div class="scroll tscroll"><table class="topt"><thead><tr><th>Enhet</th><th>Type</th><th>Egenkapital, mill.</th><th>Eiendeler, mill.</th><th>Gjeld, mill.</th><th>Eierandel</th><th>Andel av sum</th></tr></thead><tbody>${L.map(u=>`<tr data-id="${esc(u.id)}"><td>${ico(u.type,oCol(u),18)}<span>${esc(u.vis_navn||u.vis)}</span></td><td>${esc(u.skoletype||u.type)}</td><td class="num">${mill(last(u,'egenkapital'))}</td><td class="num">${mill(last(u,'eiendeler'))}</td><td class="num">${mill(val(u,'gjeld'))}</td><td class="num" title="${fr(u)<1?'Andel fra delt eierskap: '+Object.keys(shareMap(u)).map(o=>(ORGS.find(x=>x.k===o)||{}).l||o).join(', '):''}">${fr(u)<1?`<span class="delt">${pc(fr(u))}</span><br><span class="small">fra delt eierskap</span>`:'100 %'}</td><td class="num">${pc(val(u,f)*fr(u)/tot)}</td></tr>`).join('')}</tbody></table></div>`;
+    det.hidden=false;
+    det.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>show(k,c.dataset.f));det.querySelector('.chip[data-x]').onclick=()=>{det.hidden=true};
+    det.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>{document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>pick(tr.dataset.id,true),350)});
+    det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  document.querySelector('#verdier .pgrid').onclick=e=>{const t=e.target.closest('[data-k][data-f]');if(t)show(t.dataset.k,t.dataset.f)};
+  draw(document.getElementById('pieEK'),'egenkapital');draw(document.getElementById('pieEI'),'eiendeler');draw(document.getElementById('pieGJ'),'gjeld');
+}
+function medEiere(Md){
+  const M=MEDO;if(!M)return;const svgE=document.getElementById('mosvg'),fig=document.getElementById('mofig');
+  const K=M.kanter.map(([f,t,p,ty])=>({f:(ty==='privat'||ty==='ovrig')?f+'|'+t:f,t,p,ty}));
+  const ty={};K.forEach(k=>{ty[k.f]=ty[k.f]||k.ty});
+  const tgt=new Set(K.map(k=>k.t)),src=new Set(K.map(k=>k.f));
+  const ISMED=new Set(['Norge IDag']);const media=[...tgt].filter(n=>!src.has(n)||ISMED.has(n)),mid=[...tgt].filter(n=>src.has(n)&&!ISMED.has(n)),roots=[...src].filter(n=>!tgt.has(n));
+  const sum=n=>K.filter(k=>k.t===n).reduce((s,k)=>s+k.p,0);
+  const uOf=n=>{const m={'Dagen':'837983452','Vårt Land':'876279002','Norge IDag':'980768783','TV12 Norge':'927200481','Ventura Forlag':'916708890','Bok og Media':'917221812','Verdinytt':'830012702','Hermon Forlag':'889204982','Kristent Ressurssenter':'928951979','2323 Media':'930096393','Damaris Norge':'992532343','Bergen Kristne Bokhandel':'816014492','Bladet Evangelisten AS':'860033682','Vårt Lands Bladmisjon':'986108432','Senter for Tro og Medier':'971492996','Kristen Media Norge':'993052264','Radio 3,16':'918697217','TVL':'828547712','KNIF AS':'980404706','TV Visjon Norge AS':'985257965','ImF':null}[n];return m?Md.concat(U).find(u=>u.org===m):null};
+  const ORD=['Aviser og blader','TV og radio','Forlag og bokhandel','Produksjon og mediearbeid'];
+  media.sort((a,b)=>{const ua=uOf(a),ub=uOf(b);return ORD.indexOf(ua?.krets)-ORD.indexOf(ub?.krets)||(ub?lastInc(ub):0)-(ua?lastInc(ua):0)});
+  const OC={'NLM':'NLM','ImF':'ImF','Normisjon':'Normisjon','Pinsebevegelsen':'Pinsebevegelsen','Filadelfiamenigheten Vennesla':'Pinsebevegelsen','Bergens Indremisjon':'ImF','Frelsesarmeen':'Frelsesarmeen','Kirkens Bymisjon':'Misjon og bistand'};
+  const col=n=>OC[n]?orgCol(OC[n]):ty[n]==='privat'||ty[n]==='ovrig'?'var(--grey)':ty[n]==='mellom'?'var(--p)':'var(--med,light-dark(#c2185b,#ff8ab8))';
+  const lab=n=>n.split('|')[0];
+  const draw=()=>{const W=Math.max(880,fig.clientWidth),rh=24,top=34;
+    const pos={};const place=(L,x)=>L.forEach((n,i)=>pos[n]={x,i});
+    place(media,0);
+    const y0=n=>pos[n].y;
+    // media y
+    const nR=roots.length;const H=top+Math.max(nR,media.length*1.6)*rh+20;
+    const mGap=(H-top-20)/media.length;media.forEach((n,i)=>pos[n]={x:W*.8,y:top+mGap*(i+.5)});
+    mid.forEach(n=>{const t=K.filter(k=>k.f===n).map(k=>pos[k.t]?.y).filter(Boolean);pos[n]={x:W*.55,y:t.reduce((a,b)=>a+b,0)/t.length}});
+    roots.sort((a,b)=>{const m=n=>{const t=K.filter(k=>k.f===n).map(k=>pos[k.t].y);return t.reduce((x,y)=>x+y,0)/t.length};return m(a)-m(b)});
+    roots.forEach((n,i)=>pos[n]={x:W*.3,y:top+i*rh+rh/2});
+    const cur=(a,b)=>{if(Math.abs(a.x-b.x)<1){const cx=a.x-110;return`M${a.x},${a.y}C${cx},${a.y} ${cx},${b.y} ${b.x},${b.y}`}const mx=(a.x+b.x)/2;return`M${a.x},${a.y}C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`};
+    const sw=p=>Math.max(1,Math.sqrt(p)*1.1);
+    const ck=k=>ty[k.f]==='mellom'?'var(--p)':col(k.f);
+    svgE.setAttribute('viewBox',`0 0 ${W} ${H}`);svgE.setAttribute('height',H);
+    const node=(n,anchor)=>{const p=pos[n],u=uOf(n);const pc=K.filter(k=>k.f===n);const tip=pc.map(k=>`${k.p.toLocaleString('nb-NO')} % av ${k.t}`).join(', ');
+      const tx=anchor==='end'?p.x-12:p.x+12;const extra=anchor==='end'&&pc.length===1?` <tspan fill="var(--mute)" font-size="11.5">${pc[0].p.toLocaleString('nb-NO')} %</tspan>`:'';
+      return`<g class="tg" data-k="${esc(n)}" ${u?`data-u="${esc(u.id)}"`:''}><title>${esc(lab(n))}${tip?': '+esc(tip):''}</title><circle cx="${p.x}" cy="${p.y}" r="${media.includes(n)?8:mid.includes(n)?7:5.5}" fill="${media.includes(n)?'var(--med,#c2185b)':col(n)}"/><text x="${tx}" y="${p.y+4.5}" text-anchor="${anchor}" ${media.includes(n)||mid.includes(n)?'font-weight="700"':''}>${esc(lab(n))}${extra}</text></g>`};
+    svgE.innerHTML=`<g>${K.map(k=>`<path class="tl${k.ty==='ovrig'?' unc':''}" data-k="${esc(k.f)}|${esc(k.t)}" stroke="${ck(k)}" stroke-width="${sw(k.p)}" d="${cur(pos[k.f],pos[k.t])}"/>`).join('')}</g>
+      <g>${roots.map(n=>node(n,'end')).join('')}${mid.map(n=>node(n,'middle').replace(/<text x="[\d.]+" y="([\d.]+)"/,(m,y)=>`<text x="${pos[n].x}" y="${pos[n].y-13}"`)).join('')}${media.map(n=>node(n,'start')).join('')}</g>
+      <text x="${W*.3}" y="14" text-anchor="end" font-size="12" fill="var(--mute)">Eiere</text><text x="${W*.55}" y="14" text-anchor="middle" font-size="12" fill="var(--mute)">Holdingselskap</text><text x="${W*.8}" y="14" font-size="12" fill="var(--mute)">Medium</text>`;};
+  draw();new ResizeObserver(draw).observe(fig);
+  const chain=n=>{const s=new Set([n]);let ch=true;while(ch){ch=false;K.forEach(k=>{if(s.has(k.f)&&!s.has(k.t)){s.add(k.t);ch=true}if(s.has(k.t)&&!s.has(k.f)&&(k.t===n||mid.includes(k.t)&&!roots.includes(n))){s.add(k.f);ch=true}})}return s};
+  const hl=n=>{if(!n){svgE.querySelectorAll('.tl').forEach(p=>p.classList.remove('hi'));svgE.querySelectorAll('.tg').forEach(g=>g.classList.remove('fade'));return}
+    const S=chain(n);svgE.querySelectorAll('.tl').forEach(p=>{const [f,t]=[p.dataset.k.slice(0,p.dataset.k.lastIndexOf('|')),p.dataset.k.slice(p.dataset.k.lastIndexOf('|')+1)];p.classList.toggle('hi',S.has(f)&&S.has(t))});
+    svgE.querySelectorAll('.tg').forEach(g=>g.classList.toggle('fade',!S.has(g.dataset.k)))};
+  svgE.addEventListener('mouseover',e=>{const n=e.target.closest('.tg');if(n)hl(n.dataset.k)});svgE.addEventListener('mouseleave',()=>hl(null));
+  svgE.addEventListener('click',e=>{const n=e.target.closest('.tg[data-u]');if(n){document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>pick(n.dataset.u,true),350)}});
+  document.getElementById('moNote').textContent=`Kilde: ${M.kilde} Ikke med: ${M.mangler.join(', ')} (ingen aksjonærer registrert hos proff.no), og stiftelser og foreninger, som ikke har eiere.`;
+}
+function knif(){
+  if(!KNIF)return;const svgE=document.getElementById('ksvg'),fig=document.getElementById('kfig');
+  const E=KNIF.eiere.concat([[`${KNIF.ovrige.antall} øvrige eiere`,KNIF.ovrige.andel]]),S=KNIF.eier_av;
+  const col=n=>{const m={'Frelsesarmeen':'Frelsesarmeen','NLM':'NLM','Normisjon':'Normisjon','ImF':'ImF','NMS':'NMS','Pinsebevegelsen':'Pinsebevegelsen','Kirkens Bymisjon':'Misjon og bistand','Blå Kors Norge':'Misjon og bistand'}[n];return m?orgCol(m):'var(--grey)'};
+  const draw=()=>{const W=Math.max(820,fig.clientWidth),rh=34,top=30,H=top+Math.max(E.length,S.length)*rh+20;
+    const X0=W*.3,XM=W*.5,X2=W*.66,yE=E.map((_,i)=>top+i*rh+rh/2),yS=S.map((_,i)=>top+i*rh+rh/2+(E.length-S.length)*rh/2),YM=(top+H-20)/2;
+    const cur=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2;return`M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`};
+    const sw=p=>Math.max(1.2,Math.sqrt(p)*1.6);
+    const unit=n=>U.find(u=>u.vis_navn===n||u.org===n);
+    svgE.setAttribute('viewBox',`0 0 ${W} ${H}`);svgE.setAttribute('height',H);
+    svgE.innerHTML=`<g>${E.map(([n,p],i)=>`<path class="tl" data-k="${esc(n)}|KNIF" stroke="${col(n)}" stroke-width="${sw(p)}" d="${cur(X0,yE[i],XM,YM)}"/>`).join('')}${S.map(([n,p],i)=>`<path class="tl${n.includes('inaktiv')?' unc':''}" data-k="${esc(n)}|KNIF" stroke="var(--fel)" stroke-width="${sw(p)}" d="${cur(XM,YM,X2,yS[i])}"/>`).join('')}</g>
+     <g>${E.map(([n,p],i)=>`<g class="tg" data-k="${esc(n)}"><circle cx="${X0}" cy="${yE[i]}" r="7" fill="${col(n)}"/><text x="${X0-14}" y="${yE[i]+5}" text-anchor="end">${esc(n)} <tspan fill="var(--mute)" font-size="12">${String(p).replace('.',',')} %</tspan></text></g>`).join('')}</g>
+     <g class="tg" data-k="KNIF"><circle cx="${XM}" cy="${YM}" r="17" fill="var(--p)"/><text x="${XM}" y="${YM-26}" text-anchor="middle" font-weight="900" font-size="15">KNIF AS</text></g>
+     <g>${S.map(([n,p,o],i)=>{const u=U.find(x=>x.org===o);return`<g class="tg" data-k="${esc(n)}" ${u?`data-u="${esc(u.id)}"`:''}><circle cx="${X2}" cy="${yS[i]}" r="7" fill="var(--fel)"/><text x="${X2+14}" y="${yS[i]+5}">${esc(n)} <tspan fill="var(--mute)" font-size="12">${String(p).replace('.',',')} %</tspan></text></g>`}).join('')}</g>
+     <text x="${X0}" y="14" text-anchor="end" font-size="12" fill="var(--mute)">Eiere av KNIF AS</text><text x="${X2}" y="14" font-size="12" fill="var(--mute)">KNIF AS eier</text>`;};
+  draw();new ResizeObserver(draw).observe(fig);
+  const hl=k=>{svgE.querySelectorAll('.tl').forEach(p=>p.classList.toggle('hi',!!k&&p.dataset.k.split('|').includes(k)));svgE.querySelectorAll('.tg').forEach(n=>n.classList.toggle('fade',!!k&&k!=='KNIF'&&n.dataset.k!==k&&n.dataset.k!=='KNIF'))};
+  svgE.addEventListener('mouseover',e=>{const n=e.target.closest('.tg');if(n)hl(n.dataset.k)});svgE.addEventListener('mouseleave',()=>hl(null));
+  svgE.addEventListener('click',e=>{const n=e.target.closest('.tg');if(n&&n.dataset.u){document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>pick(n.dataset.u,true),350)}});
+  document.getElementById('kNote').textContent='Kilde: '+KNIF.kilde+' Linjetykkelsen viser eierandelen.';
+}
+
+function komFunn(ko){
+  const KF=topojson.feature(ko,ko.objects.kommuner).features.map(f=>({f,b:d3.geoBounds(f),navn:f.properties.kommunenavn||f.properties.name,nr:f.properties.kommunenummer,L:[]}));
+  const byNr={},byNavn={};KF.forEach(k=>{byNr[k.nr]=k;byNavn[(k.navn||'').toUpperCase()]=k});window.__komMiss=0;
+  U.forEach(u=>{let k0=(u.kommunenr&&byNr[u.kommunenr])||(u.kommune&&byNavn[String(u.kommune).toUpperCase()]);if(k0){k0.L.push(u);return}if(!u.lat||u.nomap)return;const p=[u.lon,u.lat];const k=KF.find(k=>p[0]>=k.b[0][0]&&p[0]<=k.b[1][0]&&p[1]>=k.b[0][1]&&p[1]<=k.b[1][1]&&d3.geoContains(k.f,p));if(k)k.L.push(u);else window.__komMiss++});
+  const tom=KF.filter(k=>!k.L.length).sort((a,b)=>a.navn.localeCompare(b.navn,'nb')),topp=[...KF].sort((a,b)=>b.L.length-a.L.length);
+  const fy=nr=>({'03':'Oslo','11':'Rogaland','15':'Møre og Romsdal','18':'Nordland','31':'Østfold','32':'Akershus','33':'Buskerud','34':'Innlandet','39':'Vestfold','40':'Telemark','42':'Agder','46':'Vestland','50':'Trøndelag','55':'Troms','56':'Finnmark'})[String(nr).slice(0,2)]||'';
+  const fl=document.getElementById('funn');
+  fl.insertAdjacentHTML('beforeend',`<li class="fk" data-k="tom" tabindex="0" role="button"><b>${tom.length} av ${KF.length} kommuner har ingen enheter i kartet</b>Ingen menighet, skole, barnehage, leirsted eller annen enhet fra organisasjonene i oversikten er registrert der. Den norske kirke er ikke med ennå. <span class="fklink">Vis kommunene</span></li>
+    <li class="fk" data-k="topp" tabindex="0" role="button"><b>Mest aktivitet i ${esc(topp[0].navn)}, ${esc(topp[1].navn)} og ${esc(topp[2].navn)}</b>${esc(topp[0].navn)} har ${topp[0].L.length} enheter, ${esc(topp[1].navn)} ${topp[1].L.length} og ${esc(topp[2].navn)} ${topp[2].L.length}. <span class="fklink">Vis topplisten</span></li>`);
+  const box=document.getElementById('funnDet');
+  const show=k=>{
+    if(box.dataset.k===k&&!box.hidden){box.hidden=true;return}box.dataset.k=k;box.hidden=false;
+    if(k==='tom'){const g={};tom.forEach(t=>(g[fy(t.nr)]=g[fy(t.nr)]||[]).push(t.navn));
+      box.innerHTML=`<div class="pdh"><h3>${tom.length} kommuner uten enheter i kartet</h3><button class="chip" data-x="1">Lukk</button></div><div class="kgrp2">${Object.keys(g).sort((a,b)=>a.localeCompare(b,'nb')).map(f=>`<div><h4>${esc(f)} <span class="small">${g[f].length}</span></h4><p>${g[f].map(esc).join(', ')}</p></div>`).join('')}</div>`;}
+    else{const T=topp.slice(0,30);
+      box.innerHTML=`<div class="pdh"><h3>Kommunene med flest enheter</h3><button class="chip" data-x="1">Lukk</button></div><p class="small">Klikk en kommune for å vise enhetene i kartet.</p><div class="scroll tscroll"><table class="topt"><thead><tr><th>#</th><th>Kommune</th><th>Enheter</th><th>Menigheter og lag</th><th>Skoler</th><th>Barnehager</th><th>Største organisasjon</th></tr></thead><tbody>${T.map((t,i)=>{const c={};t.L.forEach(u=>{const o=okey(u);c[o]=(c[o]||0)+1});const big=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return`<tr data-i="${i}"><td class="num">${i+1}</td><td>${esc(t.navn)} <span class="small">${esc(fy(t.nr))}</span></td><td class="num">${t.L.length}</td><td class="num">${t.L.filter(u=>u.type==='Lokal forening').length}</td><td class="num">${t.L.filter(u=>u.type==='Skole').length}</td><td class="num">${t.L.filter(u=>u.type==='Barnehage').length}</td><td>${big?`${esc((ORGS.find(o=>o.k===big[0])||{}).l||big[0])} (${big[1]})`:''}</td></tr>`}).join('')}</tbody></table></div>`;
+      box.querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{const L=T[+tr.dataset.i].L;document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>zoomTo(L),400)});}
+    box.querySelector('[data-x]').onclick=()=>{box.hidden=true};box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  fl.querySelectorAll('.fk').forEach(li=>{li.onclick=()=>show(li.dataset.k);li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li.dataset.k)}}});
+}
+function elever(){
+  const S=U.filter(u=>u.type==='Skole'&&u.elevtall);if(!S.length)return;
+  const T=STYP.map(x=>x[0]).filter(t=>S.some(u=>u.skoletype===t));let m=T[0];
+  const own=u=>{const E=u.eiere||[];if(E.length)return E.map(e=>e.navn).join(', ');return u.orgs.map(o=>(ORGS.find(x=>x.k===o)||{}).l||o).join(', ')};
+  const part=(u,re)=>{const d=(u.elevtall.detalj||[]).find(x=>re.test(x));return d?parseInt(d.replace(/\s/g,'')):null};
+  const rowsFor=t=>{const L=S.filter(u=>u.skoletype===t).map(u=>({u,n:u.elevtall.n,del:''}));
+    if(t==='Videregående'||t==='Grunnskole')S.filter(u=>u.skoletype==='Grunnskole og vgs').forEach(u=>{const n=part(u,t==='Videregående'?/videregående/:/grunnskolen/);if(n)L.push({u,n,del:t==='Videregående'?' (avd. vgs)':' (avd. grunnskole)'})});
+    return L.sort((a,b)=>b.n-a.n)};
+  const draw=()=>{const L=rowsFor(m);const tot=L.reduce((s,r)=>s+r.n,0),enh=L[0]?.u.elevtall.enhet||'elever';
+    document.querySelector('#elevT thead th:nth-child(4)').textContent=enh==='studenter'?'Studenter':'Elever';
+    document.querySelector('#elevT tbody').innerHTML=L.map((r,i)=>{const u=r.u,e=u.elevtall,ch=!r.del&&e.n2023?Math.round((e.n/e.n2023-1)*100):null;return`<tr data-id="${esc(u.id)}" title="${esc((e.detalj||[]).join(', ')+' – '+e.kilde)}"><td class="num">${i+1}</td><td>${ico(u.type,oCol(u),18)}<span>${esc(u.vis_navn||u.vis)}${esc(r.del)}</span> <span class="small">${esc(u.kommune||'')}</span></td><td class="small">${esc(own(u))}</td><td class="num"><b>${nf.format(r.n)}</b></td><td class="num ${ch>0?'up':ch<0?'down':''}">${ch==null?'–':(ch>0?'+':'')+ch+' %'}</td></tr>`}).join('');
+    document.getElementById('elevNote').textContent=`${L.length} skoler med ${nf.format(tot)} ${enh} til sammen.`+(m==='Videregående'||m==='Ungdomsskole'||m==='Grunnskole'?' Tryggheim, Kristelig Gymnasium, Val og Nordborg driver grunnskole og videregående i samme selskap. Skolene vises hver for seg her, men regnskapet føres samlet i selskapet.':'');
+    document.querySelectorAll('#elevMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===m))};
+  document.getElementById('elevMode').innerHTML=T.map(t=>`<button class="chip" data-m="${esc(t)}">${esc(t)} <span class="small">${nf.format(rowsFor(t).reduce((s,r)=>s+r.n,0))}</span></button>`).join('');
+  document.getElementById('elevMode').onclick=e=>{const b=e.target.closest('.chip');if(b){m=b.dataset.m;draw()}};
+  document.querySelector('#elevT tbody').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;document.getElementById('kart').scrollIntoView({behavior:'smooth'});setTimeout(()=>pick(tr.dataset.id,true),350)};
+  draw();
+}
+function bhg(){
+  const B=U.filter(u=>u.type==='Barnehage');
+  document.getElementById('bLede').textContent=`${nf.format(B.length)} barnehager med kristen eier eller tilknytning er funnet så langt. ${nf.format(B.filter(u=>u.orgs.includes('NLM')).length)} av dem hører til NLM, de fleste gjennom Preg barnehager. Barnehager som drives av sokn i Den norske kirke, eller som ut fra navnet trolig hører til en menighet der, er tatt med under «Andre eiere».`;
+  const row=(label,n,max,c,o,k)=>`<button class="brow" data-o="${esc(o)}" data-k="${esc(k||'')}"><span>${esc(label)}</span><i style="width:${Math.max(4,n/max*100)}%;background:${c}"></i><b>${nf.format(n)}</b></button>`;
+  const orgRows=MAINO.filter(o=>o.k!=='Andre').map(o=>[o,B.filter(u=>u.orgs.includes(o.k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const A=B.filter(u=>u.orgs[0]==='Andre');const by={};A.forEach(u=>by[u.krets||'Annen kristen eier']=(by[u.krets||'Annen kristen eier']||0)+1);
+  const ar=Object.entries(by).sort((a,b)=>b[1]-a[1]);const max=Math.max(...orgRows.map(x=>x[1]),...ar.map(x=>x[1]));
+  document.getElementById('bOrg').innerHTML=orgRows.map(([o,n])=>row(o.full,n,max,o.c,o.k)).join('');
+  document.getElementById('bAndre').innerHTML=ar.map(([k,n])=>row(k,n,max,'var(--oth)','Andre',k)).join('');
+  document.getElementById('barnehager').addEventListener('click',e=>{const b=e.target.closest('.brow');if(!b)return;
+    onT.clear();onT.add('barnehage');onO.clear();ORGS.forEach(o=>onO.add(o.k));q=b.dataset.k?b.dataset.k.toLowerCase():'';document.getElementById('q').value=b.dataset.k||'';
+    document.querySelectorAll('#typeChips .chip').forEach(c=>c.setAttribute('aria-pressed',onT.has(c.dataset.k)));document.querySelectorAll('#orgChips .chip').forEach(c=>c.setAttribute('aria-pressed',true));
+    paint();tree();document.getElementById('kart').scrollIntoView({behavior:'smooth'});
+    const L=U.filter(u=>u.type==='Barnehage'&&!u.nomap&&(b.dataset.k?u.krets===b.dataset.k:u.orgs.includes(b.dataset.o)));setTimeout(()=>zoomTo(L),400);});
+}
+function cover(){
+  document.getElementById('cgrid').innerHTML=MAINO.map(o=>{const st=STAT[o.k];return`<div><b class="num">${nf.format(U.filter(u=>u.orgs.includes(o.k)).length)}</b><p>enheter fra ${esc(o.full)} i kartet.${st?' Organisasjonen oppgir '+esc(st.tekst)+'.':''}</p></div>`}).join('');
+}
+}
+</script>
+</body>
+</html>
